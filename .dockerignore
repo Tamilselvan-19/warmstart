@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.gitignore
+.env
+.env.local
+data/warmstart.db
+data/warmstart.db-shm
+data/warmstart.db-wal
+data/outbox
+*.log
+docs/screenshots

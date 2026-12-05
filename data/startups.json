@@ -1,0 +1,1479 @@
+{
+  "meta": {
+    "version": 1,
+    "curatedAt": "2026-12-05",
+    "note": "A hand-curated slice of Indian product startups, built from public company pages, Wikipedia and press. Not a production database. No personal founder emails are stored."
+  },
+  "startups": [
+    {
+      "id": "meesho",
+      "name": "Meesho",
+      "domain": "meesho.com",
+      "website": "https://www.meesho.com",
+      "sector": "Consumer",
+      "subsector": "E-commerce",
+      "stage": "Growth",
+      "location": "Bengaluru",
+      "founded": 2015,
+      "headcount": "1,000–5,000",
+      "description": "A mass-market e-commerce marketplace built around low-ticket, price-sensitive shoppers and a long tail of small sellers.",
+      "whyNow": "A rare chance to work on mass-market commerce in India at real scale, with logistics and AI support still being rebuilt around it.",
+      "conversationHooks": [
+        "making e-commerce work for the next billion shoppers",
+        "building trust in low-ticket online commerce"
+      ],
+      "careersUrl": "https://www.meesho.com/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Meesho" },
+        { "label": "Meesho", "url": "https://www.meesho.com" }
+      ],
+      "founders": [
+        {
+          "id": "vidit-aatrey",
+          "name": "Vidit Aatrey",
+          "role": "Co-founder & CEO",
+          "bio": "IIT Delhi graduate who co-founded Meesho in 2015; earlier built Fashnear, a social commerce experiment.",
+          "location": "Bengaluru",
+          "education": ["IIT Delhi"],
+          "pastCompanies": [],
+          "skills": ["Product", "Marketplace", "Growth"],
+          "interests": ["Consumer internet", "Social commerce", "Financial inclusion"]
+        },
+        {
+          "id": "sanjeev-barnwal",
+          "name": "Sanjeev Barnwal",
+          "role": "Co-founder & CTO",
+          "bio": "IIT Delhi graduate and Meesho's co-founder and CTO, responsible for the marketplace and logistics technology stack.",
+          "location": "Bengaluru",
+          "education": ["IIT Delhi"],
+          "pastCompanies": [],
+          "skills": ["Engineering", "Marketplace", "Data"],
+          "interests": ["Consumer internet", "Logistics"]
+        }
+      ]
+    },
+    {
+      "id": "razorpay",
+      "name": "Razorpay",
+      "domain": "razorpay.com",
+      "website": "https://razorpay.com",
+      "sector": "Fintech",
+      "subsector": "Payments infrastructure",
+      "stage": "Growth",
+      "location": "Bengaluru",
+      "founded": 2014,
+      "headcount": "1,000–5,000",
+      "description": "Payments and financial infrastructure for Indian businesses, from online checkout to neo-banking and lending.",
+      "whyNow": "Payments is the rail every Indian internet business rides; the product surface keeps expanding into credit, payroll and treasury.",
+      "conversationHooks": [
+        "making money movement invisible for Indian businesses",
+        "building financial infrastructure for the next wave of internet companies"
+      ],
+      "careersUrl": "https://razorpay.com/jobs",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Razorpay" },
+        { "label": "Razorpay", "url": "https://razorpay.com/about-us/" }
+      ],
+      "founders": [
+        {
+          "id": "harshil-mathur",
+          "name": "Harshil Mathur",
+          "role": "Co-founder & CEO",
+          "bio": "IIT Roorkee graduate who co-founded Razorpay in 2014 to simplify online payments for Indian businesses.",
+          "location": "Bengaluru",
+          "education": ["IIT Roorkee"],
+          "pastCompanies": [],
+          "skills": ["Product", "Fintech", "Payments"],
+          "interests": ["Financial inclusion", "SMB software", "Fintech"]
+        },
+        {
+          "id": "shashank-kumar",
+          "name": "Shashank Kumar",
+          "role": "Co-founder & CTO",
+          "bio": "IIT Roorkee graduate and Razorpay co-founder; leads engineering and payments infrastructure.",
+          "location": "Bengaluru",
+          "education": ["IIT Roorkee"],
+          "pastCompanies": [],
+          "skills": ["Engineering", "Payments", "Infrastructure"],
+          "interests": ["Fintech", "Developer tools"]
+        }
+      ]
+    },
+    {
+      "id": "zepto",
+      "name": "Zepto",
+      "domain": "zepto.com",
+      "website": "https://www.zepto.com",
+      "sector": "Consumer",
+      "subsector": "Quick commerce",
+      "stage": "Growth",
+      "location": "Bengaluru",
+      "founded": 2021,
+      "headcount": "1,000–5,000",
+      "description": "Quick-commerce platform operating a network of dark stores to deliver groceries and everyday essentials in minutes.",
+      "whyNow": "Quick commerce is still being re-engineered; supply-chain, product and pricing decisions are tightly coupled.",
+      "conversationHooks": [
+        "making 10-minute delivery work in dense Indian cities",
+        "the economics of quick commerce beyond the discount"
+      ],
+      "careersUrl": "https://www.zepto.com/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Zepto_(company)" },
+        { "label": "Zepto", "url": "https://www.zepto.com" }
+      ],
+      "founders": [
+        {
+          "id": "aadit-palicha",
+          "name": "Aadit Palicha",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Zepto (originally KiranaKart) as a teenager after leaving Stanford to build the company full-time.",
+          "location": "Bengaluru",
+          "education": ["Stanford University"],
+          "pastCompanies": [],
+          "skills": ["Product", "Operations", "Growth"],
+          "interests": ["Consumer internet", "Quick commerce", "Supply chain"]
+        },
+        {
+          "id": "kaivalya-vohra",
+          "name": "Kaivalya Vohra",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded Zepto with Aadit Palicha after leaving Stanford; leads technology and the dark-store operating system.",
+          "location": "Bengaluru",
+          "education": ["Stanford University"],
+          "pastCompanies": [],
+          "skills": ["Engineering", "Operations", "Supply chain"],
+          "interests": ["Consumer internet", "Quick commerce"]
+        }
+      ]
+    },
+    {
+      "id": "groww",
+      "name": "Groww",
+      "domain": "groww.in",
+      "website": "https://groww.in",
+      "sector": "Fintech",
+      "subsector": "Investing",
+      "stage": "Growth",
+      "location": "Bengaluru",
+      "founded": 2016,
+      "headcount": "500–1,000",
+      "description": "A consumer investing platform that makes mutual funds, stocks and other products accessible to first-time investors.",
+      "whyNow": "First-time investors are still entering the market; the product, education and trust problems are far from solved.",
+      "conversationHooks": [
+        "bringing first-time investors into the market",
+        "making long-term investing feel simple"
+      ],
+      "careersUrl": "https://groww.in/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Groww" },
+        { "label": "Groww", "url": "https://groww.in/about-us" }
+      ],
+      "founders": [
+        {
+          "id": "lalit-keshre",
+          "name": "Lalit Keshre",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Groww to make investing accessible to first-time investors; previously built consumer products at Flipkart.",
+          "location": "Bengaluru",
+          "education": ["IIT Bombay"],
+          "pastCompanies": ["Flipkart"],
+          "skills": ["Product", "Fintech", "Consumer"],
+          "interests": ["Investing", "Financial inclusion", "Consumer internet"]
+        },
+        {
+          "id": "harsh-jain-groww",
+          "name": "Harsh Jain",
+          "role": "Co-founder & COO",
+          "bio": "Co-founded Groww and leads operations; previously worked at Flipkart.",
+          "location": "Bengaluru",
+          "education": [],
+          "pastCompanies": ["Flipkart"],
+          "skills": ["Operations", "Fintech", "Growth"],
+          "interests": ["Investing", "Financial inclusion"]
+        }
+      ]
+    },
+    {
+      "id": "phonepe",
+      "name": "PhonePe",
+      "domain": "phonepe.com",
+      "website": "https://www.phonepe.com",
+      "sector": "Fintech",
+      "subsector": "Digital payments",
+      "stage": "Growth",
+      "location": "Bengaluru",
+      "founded": 2015,
+      "headcount": "1,000–5,000",
+      "description": "A UPI-first payments platform expanding into financial services, insurance and commerce.",
+      "whyNow": "UPI is won; the harder question is which financial services people actually adopt next, and how to build trust at mass scale.",
+      "conversationHooks": [
+        "what comes after UPI at scale",
+        "building financial services for the next 500 million users"
+      ],
+      "careersUrl": "https://www.phonepe.com/careers/",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/PhonePe" },
+        { "label": "PhonePe", "url": "https://www.phonepe.com/about-us/" }
+      ],
+      "founders": [
+        {
+          "id": "sameer-nigam",
+          "name": "Sameer Nigam",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded PhonePe in 2015; previously led product and engineering at Flipkart.",
+          "location": "Bengaluru",
+          "education": [],
+          "pastCompanies": ["Flipkart"],
+          "skills": ["Product", "Fintech", "Payments"],
+          "interests": ["Financial inclusion", "Consumer internet"]
+        },
+        {
+          "id": "rahul-chari",
+          "name": "Rahul Chari",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded PhonePe and leads technology; previously at Flipkart.",
+          "location": "Bengaluru",
+          "education": [],
+          "pastCompanies": ["Flipkart"],
+          "skills": ["Engineering", "Payments", "Infrastructure"],
+          "interests": ["Fintech", "Developer tools"]
+        }
+      ]
+    },
+    {
+      "id": "swiggy",
+      "name": "Swiggy",
+      "domain": "swiggy.com",
+      "website": "https://www.swiggy.com",
+      "sector": "Consumer",
+      "subsector": "Food delivery",
+      "stage": "Public",
+      "location": "Bengaluru",
+      "founded": 2014,
+      "headcount": "1,000–5,000",
+      "description": "Food delivery and quick commerce platform connecting consumers, restaurants and delivery partners.",
+      "whyNow": "Food delivery plus quick commerce creates unusually rich marketplace, logistics and incentive-design problems.",
+      "conversationHooks": [
+        "the unit economics of food delivery and Instamart",
+        "keeping a three-sided marketplace healthy at scale"
+      ],
+      "careersUrl": "https://www.swiggy.com/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Swiggy" },
+        { "label": "Swiggy", "url": "https://www.swiggy.com/about" }
+      ],
+      "founders": [
+        {
+          "id": "sriharsha-majety",
+          "name": "Sriharsha Majety",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Swiggy in 2014; BITS Pilani and IIM Calcutta alumnus.",
+          "location": "Bengaluru",
+          "education": ["BITS Pilani", "IIM Calcutta"],
+          "pastCompanies": [],
+          "skills": ["Product", "Marketplace", "Operations"],
+          "interests": ["Consumer internet", "Logistics", "Food"]
+        },
+        {
+          "id": "nandan-reddy",
+          "name": "Nandan Reddy",
+          "role": "Co-founder",
+          "bio": "Co-founded Swiggy with Sriharsha and Rahul; earlier worked on Bundl, a courier marketplace.",
+          "location": "Bengaluru",
+          "education": [],
+          "pastCompanies": [],
+          "skills": ["Operations", "Marketplace", "Growth"],
+          "interests": ["Consumer internet", "Logistics"]
+        }
+      ]
+    },
+    {
+      "id": "eternal",
+      "name": "Eternal (Zomato)",
+      "domain": "zomato.com",
+      "website": "https://www.zomato.com",
+      "sector": "Consumer",
+      "subsector": "Food delivery",
+      "stage": "Public",
+      "location": "Gurugram",
+      "founded": 2008,
+      "headcount": "1,000–5,000",
+      "description": "Food delivery and restaurant discovery business, now part of Eternal's broader consumer platform.",
+      "whyNow": "A consumer habit at national scale, with room to rethink discovery, delivery, loyalty and the next category.",
+      "conversationHooks": [
+        "the next decade of food delivery",
+        "building consumer trust across discovery and delivery"
+      ],
+      "careersUrl": "https://www.zomato.com/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Zomato" },
+        { "label": "Eternal", "url": "https://www.eternal.com" }
+      ],
+      "founders": [
+        {
+          "id": "deepinder-goyal",
+          "name": "Deepinder Goyal",
+          "role": "Founder & CEO",
+          "bio": "Co-founded Zomato in 2008; IIT Delhi graduate and former Bain consultant.",
+          "location": "Gurugram",
+          "education": ["IIT Delhi"],
+          "pastCompanies": ["Bain & Company"],
+          "skills": ["Product", "Consumer", "Marketplace"],
+          "interests": ["Consumer internet", "Food", "Logistics"]
+        }
+      ]
+    },
+    {
+      "id": "nykaa",
+      "name": "Nykaa",
+      "domain": "nykaa.com",
+      "website": "https://www.nykaa.com",
+      "sector": "Consumer",
+      "subsector": "Beauty & fashion",
+      "stage": "Public",
+      "location": "Mumbai",
+      "founded": 2012,
+      "headcount": "1,000–5,000",
+      "description": "Beauty and fashion retailer built on a content-led, inventory-plus-marketplace model.",
+      "whyNow": "Beauty is a high-consideration, content-led category where retail, brand building and offline experience meet.",
+      "conversationHooks": [
+        "building a beauty brand house in India",
+        "the offline-online blend in premium retail"
+      ],
+      "careersUrl": "https://www.nykaa.com/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Nykaa" },
+        { "label": "Nykaa", "url": "https://www.nykaa.com" }
+      ],
+      "founders": [
+        {
+          "id": "falguni-nayar",
+          "name": "Falguni Nayar",
+          "role": "Founder & CEO",
+          "bio": "Founded Nykaa in 2012 after a career at Kotak Mahindra Capital; IIM Ahmedabad alumna.",
+          "location": "Mumbai",
+          "education": ["IIM Ahmedabad"],
+          "pastCompanies": ["Kotak Mahindra"],
+          "skills": ["Retail", "Brand", "Operations"],
+          "interests": ["Beauty", "Consumer internet", "D2C"]
+        }
+      ]
+    },
+    {
+      "id": "lenskart",
+      "name": "Lenskart",
+      "domain": "lenskart.com",
+      "website": "https://www.lenskart.com",
+      "sector": "Consumer",
+      "subsector": "Eyewear",
+      "stage": "Growth",
+      "location": "Gurugram",
+      "founded": 2010,
+      "headcount": "1,000–5,000",
+      "description": "Omnichannel eyewear brand using technology and vertical integration to make glasses accessible.",
+      "whyNow": "A rare consumer company that owns design, manufacturing and retail in one system, with room to make eyewear a daily-use category.",
+      "conversationHooks": [
+        "vertical integration in consumer hardware",
+        "making eyewear a daily-use category"
+      ],
+      "careersUrl": "https://www.lenskart.com/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Lenskart" },
+        { "label": "Lenskart", "url": "https://www.lenskart.com/about-us" }
+      ],
+      "founders": [
+        {
+          "id": "peyush-bansal",
+          "name": "Peyush Bansal",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Lenskart; McGill University graduate and former Microsoft engineer.",
+          "location": "Gurugram",
+          "education": ["McGill University"],
+          "pastCompanies": ["Microsoft"],
+          "skills": ["Product", "Retail", "Operations"],
+          "interests": ["Eyewear", "Consumer internet", "D2C"]
+        },
+        {
+          "id": "amit-chaudhary",
+          "name": "Amit Chaudhary",
+          "role": "Co-founder & COO",
+          "bio": "Co-founded Lenskart and leads operations and supply chain; computer science engineer from BIT Mesra.",
+          "location": "Gurugram",
+          "education": ["BIT Mesra"],
+          "pastCompanies": [],
+          "skills": ["Operations", "Supply chain", "Retail"],
+          "interests": ["D2C", "Manufacturing"]
+        }
+      ]
+    },
+    {
+      "id": "urban-company",
+      "name": "Urban Company",
+      "domain": "urbancompany.com",
+      "website": "https://www.urbancompany.com",
+      "sector": "Consumer",
+      "subsector": "Home services",
+      "stage": "Growth",
+      "location": "Gurugram",
+      "founded": 2014,
+      "headcount": "1,000–5,000",
+      "description": "Home services marketplace bringing beauty, repair and cleaning services to households through trained professionals.",
+      "whyNow": "Services are one of India's largest untapped marketplaces; quality, trust and supply-side training are still the bottleneck.",
+      "conversationHooks": [
+        "professionalising home services at scale",
+        "trust and quality in a services marketplace"
+      ],
+      "careersUrl": "https://www.urbancompany.com/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Urban_Company" },
+        { "label": "Urban Company", "url": "https://www.urbancompany.com/about-us" }
+      ],
+      "founders": [
+        {
+          "id": "abhiraj-bhal",
+          "name": "Abhiraj Singh Bhal",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Urban Company; IIT Delhi and IIM Ahmedabad alumnus and former Bain consultant.",
+          "location": "Gurugram",
+          "education": ["IIT Delhi", "IIM Ahmedabad"],
+          "pastCompanies": ["Bain & Company"],
+          "skills": ["Product", "Marketplace", "Operations"],
+          "interests": ["Consumer services", "Home services", "Consumer internet"]
+        }
+      ]
+    },
+    {
+      "id": "ola",
+      "name": "Ola",
+      "domain": "olacabs.com",
+      "website": "https://www.olacabs.com",
+      "sector": "Mobility",
+      "subsector": "Ride-hailing & EVs",
+      "stage": "Growth",
+      "location": "Bengaluru",
+      "founded": 2010,
+      "headcount": "1,000–5,000",
+      "description": "Mobility platform spanning ride-hailing, electric vehicles and AI infrastructure.",
+      "whyNow": "Mobility, EVs and AI infrastructure collide in one of India's most ambitious operating environments.",
+      "conversationHooks": [
+        "the next phase of mobility in India",
+        "building AI infrastructure from India"
+      ],
+      "careersUrl": "https://www.olacabs.com/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Ola_Cabs" },
+        { "label": "Ola", "url": "https://www.olacabs.com" }
+      ],
+      "founders": [
+        {
+          "id": "bhavish-aggarwal",
+          "name": "Bhavish Aggarwal",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Ola in 2010; IIT Bombay graduate and one of India's most visible founder-operators.",
+          "location": "Bengaluru",
+          "education": ["IIT Bombay"],
+          "pastCompanies": [],
+          "skills": ["Product", "Mobility", "AI"],
+          "interests": ["Mobility", "Electric vehicles", "AI"]
+        },
+        {
+          "id": "ankit-bhati",
+          "name": "Ankit Bhati",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded Ola and leads technology; IIT Bombay graduate.",
+          "location": "Bengaluru",
+          "education": ["IIT Bombay"],
+          "pastCompanies": [],
+          "skills": ["Engineering", "Mobility", "Data"],
+          "interests": ["Mobility", "AI"]
+        }
+      ]
+    },
+    {
+      "id": "oyo",
+      "name": "OYO",
+      "domain": "oyorooms.com",
+      "website": "https://www.oyorooms.com",
+      "sector": "Hospitality",
+      "subsector": "Budget hotels",
+      "stage": "Growth",
+      "location": "Gurugram",
+      "founded": 2013,
+      "headcount": "1,000–5,000",
+      "description": "Hospitality chain standardising budget hotels through technology and franchising.",
+      "whyNow": "Budget hospitality is a huge, fragmented market with real room for software-led standardisation.",
+      "conversationHooks": [
+        "making budget hospitality reliable",
+        "technology in a fragmented hotel market"
+      ],
+      "careersUrl": "https://www.oyorooms.com/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Oyo_Rooms" },
+        { "label": "OYO", "url": "https://www.oyorooms.com" }
+      ],
+      "founders": [
+        {
+          "id": "ritesh-agarwal",
+          "name": "Ritesh Agarwal",
+          "role": "Founder & CEO",
+          "bio": "Founded OYO as a teenager; a Thiel Fellow and one of India's best-known founder-operators.",
+          "location": "Gurugram",
+          "education": [],
+          "pastCompanies": [],
+          "skills": ["Operations", "Hospitality", "Growth"],
+          "interests": ["Hospitality", "Consumer internet", "SMB software"]
+        }
+      ]
+    },
+    {
+      "id": "postman",
+      "name": "Postman",
+      "domain": "postman.com",
+      "website": "https://www.postman.com",
+      "sector": "SaaS",
+      "subsector": "Developer tools",
+      "stage": "Growth",
+      "location": "Bengaluru",
+      "founded": 2014,
+      "headcount": "500–1,000",
+      "description": "API collaboration platform used by developers to design, test and document APIs.",
+      "whyNow": "APIs are the product surface of modern software; the developer experience layer keeps growing.",
+      "conversationHooks": [
+        "developer experience as a product",
+        "how API teams collaborate as software gets more distributed"
+      ],
+      "careersUrl": "https://www.postman.com/company/careers/",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Postman_(software)" },
+        { "label": "Postman", "url": "https://www.postman.com/company/" }
+      ],
+      "founders": [
+        {
+          "id": "abhinav-asthana",
+          "name": "Abhinav Asthana",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Postman; BITS Pilani graduate.",
+          "location": "Bengaluru",
+          "education": ["BITS Pilani"],
+          "pastCompanies": [],
+          "skills": ["Product", "Developer tools", "APIs"],
+          "interests": ["Developer tools", "SaaS", "API infrastructure"]
+        },
+        {
+          "id": "ankit-sobti",
+          "name": "Ankit Sobti",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded Postman and leads engineering; BITS Pilani graduate.",
+          "location": "Bengaluru",
+          "education": ["BITS Pilani"],
+          "pastCompanies": [],
+          "skills": ["Engineering", "APIs", "Infrastructure"],
+          "interests": ["Developer tools", "SaaS"]
+        }
+      ]
+    },
+    {
+      "id": "freshworks",
+      "name": "Freshworks",
+      "domain": "freshworks.com",
+      "website": "https://www.freshworks.com",
+      "sector": "SaaS",
+      "subsector": "Customer & IT software",
+      "stage": "Public",
+      "location": "Chennai",
+      "founded": 2010,
+      "headcount": "1,000–5,000",
+      "description": "Business software for customer support, sales and IT teams, built for mid-market companies.",
+      "whyNow": "A global SaaS company built from India, now navigating the AI rewrite of customer software.",
+      "conversationHooks": [
+        "building global SaaS from Chennai",
+        "the next wave of AI in customer support"
+      ],
+      "careersUrl": "https://www.freshworks.com/company/careers/",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Freshworks" },
+        { "label": "Freshworks", "url": "https://www.freshworks.com/company/" }
+      ],
+      "founders": [
+        {
+          "id": "girish-mathrubootham",
+          "name": "Girish Mathrubootham",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Freshworks in 2010 after a decade at Zoho.",
+          "location": "Chennai",
+          "education": [],
+          "pastCompanies": ["Zoho"],
+          "skills": ["Product", "SaaS", "Customer support"],
+          "interests": ["SaaS", "Customer experience", "AI"]
+        },
+        {
+          "id": "shan-krishnasamy",
+          "name": "Shan Krishnasamy",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded Freshworks and leads technology; previously at Zoho.",
+          "location": "Chennai",
+          "education": [],
+          "pastCompanies": ["Zoho"],
+          "skills": ["Engineering", "SaaS", "Infrastructure"],
+          "interests": ["SaaS", "AI"]
+        }
+      ]
+    },
+    {
+      "id": "zoho",
+      "name": "Zoho",
+      "domain": "zoho.com",
+      "website": "https://www.zoho.com",
+      "sector": "SaaS",
+      "subsector": "Business software",
+      "stage": "Bootstrapped",
+      "location": "Chennai",
+      "founded": 1996,
+      "headcount": "5,000+",
+      "description": "Bootstrapped business software suite spanning CRM, productivity and developer tools.",
+      "whyNow": "A long-horizon software company that proves world-class products can be built outside the usual startup map.",
+      "conversationHooks": [
+        "building a durable software company outside the Valley",
+        "rural-first engineering and long-term R&D"
+      ],
+      "careersUrl": "https://www.zoho.com/careers/",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Zoho_Corporation" },
+        { "label": "Zoho", "url": "https://www.zoho.com" }
+      ],
+      "founders": [
+        {
+          "id": "sridhar-vembu",
+          "name": "Sridhar Vembu",
+          "role": "Founder & CEO",
+          "bio": "Founded Zoho and built it into a global software company from Chennai and Tenkasi; IIT Madras graduate and Princeton PhD.",
+          "location": "Chennai",
+          "education": ["IIT Madras", "Princeton University"],
+          "pastCompanies": [],
+          "skills": ["Product", "SaaS", "Engineering"],
+          "interests": ["SaaS", "Rural development", "AI"]
+        }
+      ]
+    },
+    {
+      "id": "hasura",
+      "name": "Hasura",
+      "domain": "hasura.io",
+      "website": "https://hasura.io",
+      "sector": "SaaS",
+      "subsector": "Developer infrastructure",
+      "stage": "Series C",
+      "location": "Bengaluru",
+      "founded": 2017,
+      "headcount": "100–500",
+      "description": "Developer platform that generates instant GraphQL and REST APIs over databases.",
+      "whyNow": "Data APIs are becoming the connective tissue for AI applications.",
+      "conversationHooks": [
+        "the future of data APIs",
+        "developer tooling for AI-native applications"
+      ],
+      "careersUrl": "https://hasura.io/careers/",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Hasura" },
+        { "label": "Hasura", "url": "https://hasura.io/company/" }
+      ],
+      "founders": [
+        {
+          "id": "tanmai-gopal",
+          "name": "Tanmai Gopal",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Hasura; IIT Madras graduate.",
+          "location": "Bengaluru",
+          "education": ["IIT Madras"],
+          "pastCompanies": [],
+          "skills": ["Product", "Developer tools", "Data"],
+          "interests": ["Developer tools", "Data infrastructure", "AI"]
+        },
+        {
+          "id": "rajoshi-ghosh",
+          "name": "Rajoshi Ghosh",
+          "role": "Co-founder & COO",
+          "bio": "Co-founded Hasura and leads operations and go-to-market.",
+          "location": "Bengaluru",
+          "education": [],
+          "pastCompanies": [],
+          "skills": ["Operations", "Developer tools", "GTM"],
+          "interests": ["Developer tools", "Data infrastructure"]
+        }
+      ]
+    },
+    {
+      "id": "browserstack",
+      "name": "BrowserStack",
+      "domain": "browserstack.com",
+      "website": "https://www.browserstack.com",
+      "sector": "SaaS",
+      "subsector": "Testing infrastructure",
+      "stage": "Growth",
+      "location": "Mumbai",
+      "founded": 2011,
+      "headcount": "1,000–5,000",
+      "description": "Cloud testing platform for web and mobile apps across real browsers and devices.",
+      "whyNow": "Every serious product team needs testing infrastructure; the bar keeps rising with AI-generated code.",
+      "conversationHooks": [
+        "testing infrastructure for fast-moving product teams",
+        "the hidden plumbing behind quality software"
+      ],
+      "careersUrl": "https://www.browserstack.com/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/BrowserStack" },
+        { "label": "BrowserStack", "url": "https://www.browserstack.com/company" }
+      ],
+      "founders": [
+        {
+          "id": "ritesh-arora",
+          "name": "Ritesh Arora",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded BrowserStack to make cross-browser testing effortless for developers.",
+          "location": "Mumbai",
+          "education": [],
+          "pastCompanies": [],
+          "skills": ["Product", "Developer tools", "SaaS"],
+          "interests": ["Developer tools", "SaaS", "Testing"]
+        },
+        {
+          "id": "nakul-aggarwal",
+          "name": "Nakul Aggarwal",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded BrowserStack and leads engineering.",
+          "location": "Mumbai",
+          "education": [],
+          "pastCompanies": [],
+          "skills": ["Engineering", "Infrastructure", "SaaS"],
+          "interests": ["Developer tools", "SaaS"]
+        }
+      ]
+    },
+    {
+      "id": "moengage",
+      "name": "MoEngage",
+      "domain": "moengage.com",
+      "website": "https://www.moengage.com",
+      "sector": "SaaS",
+      "subsector": "Customer engagement",
+      "stage": "Series D",
+      "location": "Bengaluru",
+      "founded": 2014,
+      "headcount": "500–1,000",
+      "description": "Customer engagement platform for personalised messaging across channels.",
+      "whyNow": "Retention is the new growth lever, and engagement infrastructure sits in the middle of it.",
+      "conversationHooks": [
+        "personalisation without creeping out users",
+        "the data layer behind retention"
+      ],
+      "careersUrl": "https://www.moengage.com/careers/",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/MoEngage" },
+        { "label": "MoEngage", "url": "https://www.moengage.com/about-us/" }
+      ],
+      "founders": [
+        {
+          "id": "raviteja-dodda",
+          "name": "Raviteja Dodda",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded MoEngage; IIT Kharagpur graduate.",
+          "location": "Bengaluru",
+          "education": ["IIT Kharagpur"],
+          "pastCompanies": [],
+          "skills": ["Product", "SaaS", "Growth"],
+          "interests": ["SaaS", "Customer engagement", "Data"]
+        },
+        {
+          "id": "yashwanth-kumar",
+          "name": "Yashwanth Kumar",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded MoEngage and leads engineering; IIT Kharagpur graduate.",
+          "location": "Bengaluru",
+          "education": ["IIT Kharagpur"],
+          "pastCompanies": [],
+          "skills": ["Engineering", "Data", "SaaS"],
+          "interests": ["SaaS", "Data infrastructure"]
+        }
+      ]
+    },
+    {
+      "id": "zetwerk",
+      "name": "Zetwerk",
+      "domain": "zetwerk.com",
+      "website": "https://www.zetwerk.com",
+      "sector": "B2B",
+      "subsector": "Manufacturing",
+      "stage": "Growth",
+      "location": "Bengaluru",
+      "founded": 2018,
+      "headcount": "1,000–5,000",
+      "description": "B2B manufacturing marketplace connecting brands with vetted suppliers and supply-chain capacity.",
+      "whyNow": "India's manufacturing moment needs software and supply-chain operators who understand the factory floor.",
+      "conversationHooks": [
+        "digitising India's manufacturing supply chain",
+        "making custom manufacturing reliable"
+      ],
+      "careersUrl": "https://www.zetwerk.com/careers/",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Zetwerk" },
+        { "label": "Zetwerk", "url": "https://www.zetwerk.com/about-us/" }
+      ],
+      "founders": [
+        {
+          "id": "amrit-acharya",
+          "name": "Amrit Acharya",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Zetwerk; IIT Madras graduate.",
+          "location": "Bengaluru",
+          "education": ["IIT Madras"],
+          "pastCompanies": [],
+          "skills": ["Operations", "Supply chain", "Manufacturing"],
+          "interests": ["Manufacturing", "B2B commerce", "Supply chain"]
+        },
+        {
+          "id": "srinath-ramakkrushnan",
+          "name": "Srinath Ramakkrushnan",
+          "role": "Co-founder & COO",
+          "bio": "Co-founded Zetwerk and leads operations; IIT Madras graduate.",
+          "location": "Bengaluru",
+          "education": ["IIT Madras"],
+          "pastCompanies": [],
+          "skills": ["Operations", "Manufacturing", "Supply chain"],
+          "interests": ["Manufacturing", "B2B commerce"]
+        }
+      ]
+    },
+    {
+      "id": "udaan",
+      "name": "Udaan",
+      "domain": "udaan.com",
+      "website": "https://www.udaan.com",
+      "sector": "B2B",
+      "subsector": "Commerce & logistics",
+      "stage": "Growth",
+      "location": "Bengaluru",
+      "founded": 2016,
+      "headcount": "1,000–5,000",
+      "description": "B2B commerce platform connecting small retailers with brands, logistics and credit.",
+      "whyNow": "Small retailers are being digitised; the product problems span commerce, credit and logistics.",
+      "conversationHooks": [
+        "the kirana digitisation story",
+        "building commerce infrastructure for small retailers"
+      ],
+      "careersUrl": "https://udaan.com/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Udaan_(company)" },
+        { "label": "Udaan", "url": "https://udaan.com" }
+      ],
+      "founders": [
+        {
+          "id": "amod-malviya",
+          "name": "Amod Malviya",
+          "role": "Co-founder",
+          "bio": "Co-founded Udaan after serving as CTO of Flipkart; IIT Kharagpur graduate.",
+          "location": "Bengaluru",
+          "education": ["IIT Kharagpur"],
+          "pastCompanies": ["Flipkart"],
+          "skills": ["Engineering", "B2B commerce", "Data"],
+          "interests": ["B2B commerce", "Logistics", "SMB software"]
+        },
+        {
+          "id": "sujeet-kumar",
+          "name": "Sujeet Kumar",
+          "role": "Co-founder",
+          "bio": "Co-founded Udaan after leading operations at Flipkart; IIT Delhi graduate.",
+          "location": "Bengaluru",
+          "education": ["IIT Delhi"],
+          "pastCompanies": ["Flipkart"],
+          "skills": ["Product", "Operations", "B2B commerce"],
+          "interests": ["B2B commerce", "Logistics", "Financial inclusion"]
+        },
+        {
+          "id": "vaibhav-gupta",
+          "name": "Vaibhav Gupta",
+          "role": "Co-founder",
+          "bio": "Co-founded Udaan after senior roles at Flipkart; IIT Delhi graduate.",
+          "location": "Bengaluru",
+          "education": ["IIT Delhi"],
+          "pastCompanies": ["Flipkart"],
+          "skills": ["Product", "Operations", "B2B commerce"],
+          "interests": ["B2B commerce", "Logistics", "SMB software"]
+        }
+      ]
+    },
+    {
+      "id": "moglix",
+      "name": "Moglix",
+      "domain": "moglix.com",
+      "website": "https://www.moglix.com",
+      "sector": "B2B",
+      "subsector": "Industrial procurement",
+      "stage": "Growth",
+      "location": "Noida",
+      "founded": 2015,
+      "headcount": "1,000–5,000",
+      "description": "B2B e-commerce and supply-chain platform for industrial and MRO procurement.",
+      "whyNow": "Industrial procurement is large, unglamorous and wide open to better software.",
+      "conversationHooks": [
+        "digitising industrial procurement",
+        "the long tail of B2B supply"
+      ],
+      "careersUrl": "https://www.moglix.com/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Moglix" },
+        { "label": "Moglix", "url": "https://www.moglix.com" }
+      ],
+      "founders": [
+        {
+          "id": "rahul-garg",
+          "name": "Rahul Garg",
+          "role": "Founder & CEO",
+          "bio": "Founded Moglix to bring e-commerce and supply-chain software to industrial procurement; IIT Kanpur and ISB alumnus, formerly at Google.",
+          "location": "Noida",
+          "education": ["IIT Kanpur", "ISB"],
+          "pastCompanies": ["Google"],
+          "skills": ["Operations", "B2B commerce", "Supply chain"],
+          "interests": ["Manufacturing", "B2B commerce", "Procurement"]
+        }
+      ]
+    },
+    {
+      "id": "sarvam",
+      "name": "Sarvam AI",
+      "domain": "sarvam.ai",
+      "website": "https://www.sarvam.ai",
+      "sector": "AI",
+      "subsector": "Foundation models",
+      "stage": "Series A",
+      "location": "Bengaluru",
+      "founded": 2023,
+      "headcount": "50–200",
+      "description": "AI research company building foundation models and applications for Indian languages.",
+      "whyNow": "Indian-language AI is early; the research and product surface are both being defined.",
+      "conversationHooks": [
+        "Indian-language foundation models",
+        "making AI useful outside English"
+      ],
+      "careersUrl": "https://www.sarvam.ai/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Sarvam_AI" },
+        { "label": "Sarvam", "url": "https://www.sarvam.ai" }
+      ],
+      "founders": [
+        {
+          "id": "vivek-raghavan",
+          "name": "Vivek Raghavan",
+          "role": "Co-founder",
+          "bio": "Co-founded Sarvam AI to build Indian-language foundation models; previously worked on AI and public digital infrastructure.",
+          "location": "Bengaluru",
+          "education": [],
+          "pastCompanies": [],
+          "skills": ["AI/ML", "Product", "Public infrastructure"],
+          "interests": ["AI", "Indian languages", "Research"]
+        },
+        {
+          "id": "pratyush-kumar",
+          "name": "Pratyush Kumar",
+          "role": "Co-founder",
+          "bio": "Co-founded Sarvam AI; AI researcher working on Indian-language models.",
+          "location": "Bengaluru",
+          "education": [],
+          "pastCompanies": [],
+          "skills": ["AI/ML", "Research", "Engineering"],
+          "interests": ["AI", "Indian languages", "Research"]
+        }
+      ]
+    },
+    {
+      "id": "fractal",
+      "name": "Fractal",
+      "domain": "fractal.ai",
+      "website": "https://fractal.ai",
+      "sector": "AI",
+      "subsector": "Enterprise AI & analytics",
+      "stage": "Growth",
+      "location": "Mumbai",
+      "founded": 2000,
+      "headcount": "1,000–5,000",
+      "description": "AI and analytics partner building decision systems for global enterprises.",
+      "whyNow": "Enterprise AI is moving from demos to decisions, with real stakes and messy data.",
+      "conversationHooks": [
+        "enterprise AI that actually ships",
+        "the craft of decision science"
+      ],
+      "careersUrl": "https://fractal.ai/careers/",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Fractal_Analytics" },
+        { "label": "Fractal", "url": "https://fractal.ai" }
+      ],
+      "founders": [
+        {
+          "id": "srikanth-velamakanni",
+          "name": "Srikanth Velamakanni",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Fractal; IIT Delhi and IIM Ahmedabad alumnus.",
+          "location": "Mumbai",
+          "education": ["IIT Delhi", "IIM Ahmedabad"],
+          "pastCompanies": [],
+          "skills": ["AI/ML", "Analytics", "Enterprise"],
+          "interests": ["AI", "Enterprise software", "Decision science"]
+        },
+        {
+          "id": "pranay-agrawal",
+          "name": "Pranay Agrawal",
+          "role": "Co-founder",
+          "bio": "Co-founded Fractal and helps lead its analytics and AI work.",
+          "location": "Mumbai",
+          "education": [],
+          "pastCompanies": [],
+          "skills": ["AI/ML", "Analytics", "Enterprise"],
+          "interests": ["AI", "Enterprise software"]
+        }
+      ]
+    },
+    {
+      "id": "whatfix",
+      "name": "Whatfix",
+      "domain": "whatfix.com",
+      "website": "https://whatfix.com",
+      "sector": "SaaS",
+      "subsector": "Digital adoption",
+      "stage": "Growth",
+      "location": "Bengaluru",
+      "founded": 2014,
+      "headcount": "500–1,000",
+      "description": "Digital adoption platform helping enterprises onboard users and improve software adoption.",
+      "whyNow": "Every enterprise software rollout has an adoption problem; AI is changing the solution.",
+      "conversationHooks": [
+        "the messy last mile of enterprise software",
+        "AI in digital adoption"
+      ],
+      "careersUrl": "https://whatfix.com/careers/",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Whatfix" },
+        { "label": "Whatfix", "url": "https://whatfix.com/company/" }
+      ],
+      "founders": [
+        {
+          "id": "khadim-batti",
+          "name": "Khadim Batti",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Whatfix to help enterprises improve software adoption.",
+          "location": "Bengaluru",
+          "education": [],
+          "pastCompanies": [],
+          "skills": ["Product", "SaaS", "Enterprise"],
+          "interests": ["SaaS", "Enterprise software", "Digital adoption"]
+        },
+        {
+          "id": "vara-kumar",
+          "name": "Vara Kumar",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded Whatfix and leads technology.",
+          "location": "Bengaluru",
+          "education": [],
+          "pastCompanies": [],
+          "skills": ["Engineering", "SaaS", "Enterprise"],
+          "interests": ["SaaS", "Enterprise software"]
+        }
+      ]
+    },
+    {
+      "id": "juspay",
+      "name": "Juspay",
+      "domain": "juspay.in",
+      "website": "https://juspay.in",
+      "sector": "Fintech",
+      "subsector": "Payments infrastructure",
+      "stage": "Series C",
+      "location": "Bengaluru",
+      "founded": 2012,
+      "headcount": "500–1,000",
+      "description": "Payments infrastructure company powering checkout and transaction orchestration.",
+      "whyNow": "Payments reliability is invisible until it breaks; the orchestration layer is deeply technical.",
+      "conversationHooks": [
+        "the reliability layer behind payments",
+        "what changes when payments become invisible"
+      ],
+      "careersUrl": "https://juspay.in/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Juspay" },
+        { "label": "Juspay", "url": "https://juspay.in" }
+      ],
+      "founders": [
+        {
+          "id": "vimal-kumar",
+          "name": "Vimal Kumar",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Juspay to build payments infrastructure for internet businesses; engineering graduate from College of Engineering, Guindy.",
+          "location": "Bengaluru",
+          "education": ["College of Engineering Guindy"],
+          "pastCompanies": [],
+          "skills": ["Product", "Fintech", "Payments"],
+          "interests": ["Fintech", "Payments", "Infrastructure"]
+        },
+        {
+          "id": "ramanathan-rv",
+          "name": "Ramanathan RV",
+          "role": "Co-founder",
+          "bio": "Co-founded Juspay and leads payments engineering.",
+          "location": "Bengaluru",
+          "education": [],
+          "pastCompanies": [],
+          "skills": ["Engineering", "Payments", "Infrastructure"],
+          "interests": ["Fintech", "Payments"]
+        }
+      ]
+    },
+    {
+      "id": "fampay",
+      "name": "FamPay",
+      "domain": "fampay.in",
+      "website": "https://fampay.in",
+      "sector": "Fintech",
+      "subsector": "Teen banking",
+      "stage": "Series A",
+      "location": "Bengaluru",
+      "founded": 2019,
+      "headcount": "100–500",
+      "description": "Neo-banking and payments app designed for Indian teenagers and their families.",
+      "whyNow": "Teenagers are a massive, underserved financial cohort with strong product constraints.",
+      "conversationHooks": [
+        "designing money products for teenagers",
+        "financial habits from the first rupee"
+      ],
+      "careersUrl": "https://fampay.in/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/FamPay" },
+        { "label": "FamPay", "url": "https://fampay.in" }
+      ],
+      "founders": [
+        {
+          "id": "sambhav-jain",
+          "name": "Sambhav Jain",
+          "role": "Co-founder",
+          "bio": "Co-founded FamPay to build a payments and banking app for teenagers; IIT Roorkee graduate.",
+          "location": "Bengaluru",
+          "education": ["IIT Roorkee"],
+          "pastCompanies": [],
+          "skills": ["Product", "Fintech", "Consumer"],
+          "interests": ["Fintech", "Consumer internet", "Financial inclusion"]
+        },
+        {
+          "id": "kush-taneja",
+          "name": "Kush Taneja",
+          "role": "Co-founder",
+          "bio": "Co-founded FamPay and leads technology; IIT Roorkee graduate.",
+          "location": "Bengaluru",
+          "education": ["IIT Roorkee"],
+          "pastCompanies": [],
+          "skills": ["Engineering", "Fintech", "Consumer"],
+          "interests": ["Fintech", "Consumer internet"]
+        }
+      ]
+    },
+    {
+      "id": "sharechat",
+      "name": "ShareChat",
+      "domain": "sharechat.com",
+      "website": "https://sharechat.com",
+      "sector": "Consumer",
+      "subsector": "Social media",
+      "stage": "Growth",
+      "location": "Bengaluru",
+      "founded": 2015,
+      "headcount": "500–1,000",
+      "description": "Social media platform for Indian-language communities, with short video and creator tools.",
+      "whyNow": "The next internet users are not English-first; the product and trust problems are different.",
+      "conversationHooks": [
+        "the next billion internet users",
+        "local-language content and community"
+      ],
+      "careersUrl": "https://sharechat.com/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/ShareChat" },
+        { "label": "ShareChat", "url": "https://sharechat.com" }
+      ],
+      "founders": [
+        {
+          "id": "ankush-sachdeva",
+          "name": "Ankush Sachdeva",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded ShareChat to build social products for Indian-language users; IIT Kanpur graduate.",
+          "location": "Bengaluru",
+          "education": ["IIT Kanpur"],
+          "pastCompanies": [],
+          "skills": ["Product", "Consumer", "Growth"],
+          "interests": ["Consumer internet", "Local languages", "Social media"]
+        },
+        {
+          "id": "bhanu-pratap-singh",
+          "name": "Bhanu Pratap Singh",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded ShareChat and leads technology; IIT Kanpur graduate.",
+          "location": "Bengaluru",
+          "education": ["IIT Kanpur"],
+          "pastCompanies": [],
+          "skills": ["Engineering", "Consumer", "Data"],
+          "interests": ["Consumer internet", "Social media"]
+        }
+      ]
+    },
+    {
+      "id": "ather",
+      "name": "Ather Energy",
+      "domain": "atherenergy.com",
+      "website": "https://www.atherenergy.com",
+      "sector": "Climate",
+      "subsector": "Electric vehicles",
+      "stage": "Public",
+      "location": "Bengaluru",
+      "founded": 2013,
+      "headcount": "1,000–5,000",
+      "description": "Electric scooter company building vehicles, charging infrastructure and energy software.",
+      "whyNow": "EV adoption is a product, software and infrastructure problem at once.",
+      "conversationHooks": [
+        "the EV supply chain in India",
+        "software-defined vehicles and charging"
+      ],
+      "careersUrl": "https://www.atherenergy.com/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Ather_Energy" },
+        { "label": "Ather", "url": "https://www.atherenergy.com" }
+      ],
+      "founders": [
+        {
+          "id": "tarun-mehta",
+          "name": "Tarun Mehta",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Ather Energy to build electric scooters and charging infrastructure; IIT Madras graduate.",
+          "location": "Bengaluru",
+          "education": ["IIT Madras"],
+          "pastCompanies": [],
+          "skills": ["Product", "Operations", "Hardware"],
+          "interests": ["Electric vehicles", "Climate", "Mobility"]
+        },
+        {
+          "id": "swapnil-jain",
+          "name": "Swapnil Jain",
+          "role": "Co-founder & CTO",
+          "bio": "Co-founded Ather Energy and leads technology; IIT Madras graduate.",
+          "location": "Bengaluru",
+          "education": ["IIT Madras"],
+          "pastCompanies": [],
+          "skills": ["Engineering", "Hardware", "Energy"],
+          "interests": ["Electric vehicles", "Climate", "Mobility"]
+        }
+      ]
+    },
+    {
+      "id": "cultfit",
+      "name": "Cult.fit",
+      "domain": "cult.fit",
+      "website": "https://www.cult.fit",
+      "sector": "Health",
+      "subsector": "Fitness & wellness",
+      "stage": "Growth",
+      "location": "Bengaluru",
+      "founded": 2016,
+      "headcount": "1,000–5,000",
+      "description": "Health and fitness platform combining gyms, classes, nutrition and diagnostics.",
+      "whyNow": "Preventive health is a behaviour-change problem, not just a content problem.",
+      "conversationHooks": [
+        "making preventive health stick",
+        "the consumer health stack beyond fitness"
+      ],
+      "careersUrl": "https://www.cult.fit/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/CureFit" },
+        { "label": "Cult.fit", "url": "https://www.cult.fit" }
+      ],
+      "founders": [
+        {
+          "id": "mukesh-bansal",
+          "name": "Mukesh Bansal",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Cult.fit after founding Myntra; IIT Kanpur graduate.",
+          "location": "Bengaluru",
+          "education": ["IIT Kanpur"],
+          "pastCompanies": ["Myntra"],
+          "skills": ["Product", "Consumer", "Health"],
+          "interests": ["Health", "Fitness", "Consumer internet"]
+        },
+        {
+          "id": "ankit-nagori",
+          "name": "Ankit Nagori",
+          "role": "Co-founder",
+          "bio": "Co-founded Cult.fit after leading categories at Flipkart; IIT Guwahati graduate.",
+          "location": "Bengaluru",
+          "education": ["IIT Guwahati"],
+          "pastCompanies": ["Flipkart"],
+          "skills": ["Product", "Operations", "Consumer"],
+          "interests": ["Health", "Fitness", "Consumer internet"]
+        }
+      ]
+    },
+    {
+      "id": "wingify",
+      "name": "Wingify",
+      "domain": "wingify.com",
+      "website": "https://wingify.com",
+      "sector": "SaaS",
+      "subsector": "Marketing technology",
+      "stage": "Bootstrapped",
+      "location": "Delhi",
+      "founded": 2009,
+      "headcount": "500–1,000",
+      "description": "Marketing technology company behind VWO, a conversion optimisation and experimentation platform.",
+      "whyNow": "Experimentation is still underused in Indian product teams; the tooling and education gap is real.",
+      "conversationHooks": [
+        "experimentation as a habit",
+        "building profitable SaaS from Delhi"
+      ],
+      "careersUrl": "https://wingify.com/careers/",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Wingify" },
+        { "label": "Wingify", "url": "https://wingify.com" }
+      ],
+      "founders": [
+        {
+          "id": "paras-chopra",
+          "name": "Paras Chopra",
+          "role": "Founder",
+          "bio": "Founded Wingify and built VWO, a global experimentation platform; IIT Delhi graduate.",
+          "location": "Delhi",
+          "education": ["IIT Delhi"],
+          "pastCompanies": [],
+          "skills": ["Product", "SaaS", "Marketing"],
+          "interests": ["SaaS", "Marketing technology", "Experimentation"]
+        }
+      ]
+    },
+    {
+      "id": "clevertap",
+      "name": "CleverTap",
+      "domain": "clevertap.com",
+      "website": "https://clevertap.com",
+      "sector": "SaaS",
+      "subsector": "Customer engagement",
+      "stage": "Growth",
+      "location": "Mumbai",
+      "founded": 2013,
+      "headcount": "500–1,000",
+      "description": "Customer engagement and retention platform for mobile-first businesses.",
+      "whyNow": "Retention and personalisation are becoming board-level metrics.",
+      "conversationHooks": [
+        "retention in a privacy-first world",
+        "the data model behind engagement"
+      ],
+      "careersUrl": "https://clevertap.com/careers/",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/CleverTap" },
+        { "label": "CleverTap", "url": "https://clevertap.com/company/" }
+      ],
+      "founders": [
+        {
+          "id": "sunil-thomas",
+          "name": "Sunil Thomas",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded CleverTap to help mobile businesses improve retention.",
+          "location": "Mumbai",
+          "education": [],
+          "pastCompanies": [],
+          "skills": ["Product", "SaaS", "Data"],
+          "interests": ["SaaS", "Customer engagement", "Data"]
+        },
+        {
+          "id": "anand-jain",
+          "name": "Anand Jain",
+          "role": "Co-founder",
+          "bio": "Co-founded CleverTap and leads product and technology.",
+          "location": "Mumbai",
+          "education": [],
+          "pastCompanies": [],
+          "skills": ["Engineering", "SaaS", "Data"],
+          "interests": ["SaaS", "Customer engagement"]
+        }
+      ]
+    },
+    {
+      "id": "licious",
+      "name": "Licious",
+      "domain": "licious.in",
+      "website": "https://www.licious.in",
+      "sector": "Consumer",
+      "subsector": "D2C food",
+      "stage": "Growth",
+      "location": "Bengaluru",
+      "founded": 2015,
+      "headcount": "1,000–5,000",
+      "description": "D2C meat and seafood brand built on a cold-chain supply network and quality-first positioning.",
+      "whyNow": "Food supply chains are being rebuilt for freshness and trust; the operational surface is enormous.",
+      "conversationHooks": [
+        "building a D2C food brand on top of cold chain",
+        "freshness and trust in perishable commerce"
+      ],
+      "careersUrl": "https://www.licious.in/careers",
+      "publicEmail": null,
+      "sources": [
+        { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Licious" },
+        { "label": "Licious", "url": "https://www.licious.in" }
+      ],
+      "founders": [
+        {
+          "id": "vivek-gupta",
+          "name": "Vivek Gupta",
+          "role": "Co-founder & CEO",
+          "bio": "Co-founded Licious to build a trusted D2C meat and seafood brand in India.",
+          "location": "Bengaluru",
+          "education": [],
+          "pastCompanies": [],
+          "skills": ["Operations", "Supply chain", "D2C"],
+          "interests": ["Food", "D2C", "Consumer internet"]
+        },
+        {
+          "id": "abhay-hanjura",
+          "name": "Abhay Hanjura",
+          "role": "Co-founder",
+          "bio": "Co-founded Licious and helps lead its brand, products and supply chain.",
+          "location": "Bengaluru",
+          "education": [],
+          "pastCompanies": [],
+          "skills": ["Brand", "Operations", "D2C"],
+          "interests": ["Food", "D2C", "Supply chain"]
+        }
+      ]
+    }
+  ]
+}

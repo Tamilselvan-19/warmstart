@@ -1,0 +1,460 @@
+{
+  "generatedAt": "2026-12-05T13:23:37.229Z",
+  "method": "Node dns.promises.resolveMx. Public DNS only. No SMTP probe, mailbox check or message sent.",
+  "domainsChecked": 32,
+  "mxValid": 32,
+  "mxMissing": 0,
+  "rows": [
+    {
+      "startup": "Ather Energy",
+      "domain": "atherenergy.com",
+      "mxValid": true,
+      "records": 5,
+      "checkedAt": "2026-12-05T13:23:35.729Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "alt3.aspmx.l.google.com",
+        "alt4.aspmx.l.google.com"
+      ]
+    },
+    {
+      "startup": "BrowserStack",
+      "domain": "browserstack.com",
+      "mxValid": true,
+      "records": 6,
+      "checkedAt": "2026-12-05T13:23:35.732Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "smtp.google.com",
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "aspmx2.googlemail.com",
+        "aspmx3.googlemail.com"
+      ]
+    },
+    {
+      "startup": "CleverTap",
+      "domain": "clevertap.com",
+      "mxValid": true,
+      "records": 5,
+      "checkedAt": "2026-12-05T13:23:35.732Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "aspmx2.googlemail.com",
+        "aspmx3.googlemail.com"
+      ]
+    },
+    {
+      "startup": "Cult.fit",
+      "domain": "cult.fit",
+      "mxValid": true,
+      "records": 1,
+      "checkedAt": "2026-12-05T13:23:35.732Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "smtp.google.com"
+      ]
+    },
+    {
+      "startup": "FamPay",
+      "domain": "fampay.in",
+      "mxValid": true,
+      "records": 5,
+      "checkedAt": "2026-12-05T13:23:35.732Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "alt3.aspmx.l.google.com",
+        "alt4.aspmx.l.google.com"
+      ]
+    },
+    {
+      "startup": "Fractal",
+      "domain": "fractal.ai",
+      "mxValid": true,
+      "records": 1,
+      "checkedAt": "2026-12-05T13:23:35.732Z",
+      "provider": "Microsoft 365",
+      "exchanges": [
+        "fractal-ai.mail.protection.outlook.com"
+      ]
+    },
+    {
+      "startup": "Freshworks",
+      "domain": "freshworks.com",
+      "mxValid": true,
+      "records": 5,
+      "checkedAt": "2026-12-05T13:23:35.791Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "aspmx3.googlemail.com",
+        "aspmx2.googlemail.com"
+      ]
+    },
+    {
+      "startup": "Groww",
+      "domain": "groww.in",
+      "mxValid": true,
+      "records": 6,
+      "checkedAt": "2026-12-05T13:23:35.793Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "smtp.google.com",
+        "mailstream-bom.mxrecord.mx",
+        "mailstream-eu1.mxrecord.io",
+        "mailstream-central.mxrecord.mx",
+        "mailstream-east.mxrecord.io",
+        "mailstream-west.mxrecord.io"
+      ]
+    },
+    {
+      "startup": "Hasura",
+      "domain": "hasura.io",
+      "mxValid": true,
+      "records": 5,
+      "checkedAt": "2026-12-05T13:23:35.833Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "aspmx2.googlemail.com",
+        "aspmx3.googlemail.com"
+      ]
+    },
+    {
+      "startup": "Juspay",
+      "domain": "juspay.in",
+      "mxValid": true,
+      "records": 5,
+      "checkedAt": "2026-12-05T13:23:35.843Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "aspmx2.googlemail.com",
+        "aspmx3.googlemail.com"
+      ]
+    },
+    {
+      "startup": "Lenskart",
+      "domain": "lenskart.com",
+      "mxValid": true,
+      "records": 2,
+      "checkedAt": "2026-12-05T13:23:35.872Z",
+      "exchanges": [
+        "mxa-00ac8d01.gslb.pphosted.com",
+        "mxb-00ac8d01.gslb.pphosted.com"
+      ]
+    },
+    {
+      "startup": "Licious",
+      "domain": "licious.in",
+      "mxValid": true,
+      "records": 5,
+      "checkedAt": "2026-12-05T13:23:35.872Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "aspmx2.googlemail.com",
+        "aspmx3.googlemail.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com"
+      ]
+    },
+    {
+      "startup": "Meesho",
+      "domain": "meesho.com",
+      "mxValid": true,
+      "records": 5,
+      "checkedAt": "2026-12-05T13:23:35.941Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "aspmx2.googlemail.com",
+        "aspmx3.googlemail.com"
+      ]
+    },
+    {
+      "startup": "MoEngage",
+      "domain": "moengage.com",
+      "mxValid": true,
+      "records": 5,
+      "checkedAt": "2026-12-05T13:23:35.988Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt3.aspmx.l.google.com",
+        "alt4.aspmx.l.google.com"
+      ]
+    },
+    {
+      "startup": "Moglix",
+      "domain": "moglix.com",
+      "mxValid": true,
+      "records": 1,
+      "checkedAt": "2026-12-05T13:23:36.030Z",
+      "provider": "Microsoft 365",
+      "exchanges": [
+        "moglix-com.mail.protection.outlook.com"
+      ]
+    },
+    {
+      "startup": "Nykaa",
+      "domain": "nykaa.com",
+      "mxValid": true,
+      "records": 2,
+      "checkedAt": "2026-12-05T13:23:36.077Z",
+      "exchanges": [
+        "mxa-00a39001.gslb.pphosted.com",
+        "mxb-00a39001.gslb.pphosted.com"
+      ]
+    },
+    {
+      "startup": "Ola",
+      "domain": "olacabs.com",
+      "mxValid": true,
+      "records": 5,
+      "checkedAt": "2026-12-05T13:23:36.106Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "aspmx3.googlemail.com",
+        "aspmx2.googlemail.com"
+      ]
+    },
+    {
+      "startup": "OYO",
+      "domain": "oyorooms.com",
+      "mxValid": true,
+      "records": 1,
+      "checkedAt": "2026-12-05T13:23:36.158Z",
+      "provider": "Microsoft 365",
+      "exchanges": [
+        "oyorooms-com.mail.protection.outlook.com"
+      ]
+    },
+    {
+      "startup": "PhonePe",
+      "domain": "phonepe.com",
+      "mxValid": true,
+      "records": 5,
+      "checkedAt": "2026-12-05T13:23:36.171Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "alt3.aspmx.l.google.com",
+        "alt4.aspmx.l.google.com"
+      ]
+    },
+    {
+      "startup": "Postman",
+      "domain": "postman.com",
+      "mxValid": true,
+      "records": 5,
+      "checkedAt": "2026-12-05T13:23:36.188Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "alt3.aspmx.l.google.com",
+        "alt4.aspmx.l.google.com"
+      ]
+    },
+    {
+      "startup": "Razorpay",
+      "domain": "razorpay.com",
+      "mxValid": true,
+      "records": 5,
+      "checkedAt": "2026-12-05T13:23:36.188Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "alt3.aspmx.l.google.com",
+        "alt4.aspmx.l.google.com"
+      ]
+    },
+    {
+      "startup": "Sarvam AI",
+      "domain": "sarvam.ai",
+      "mxValid": true,
+      "records": 1,
+      "checkedAt": "2026-12-05T13:23:36.221Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "smtp.google.com"
+      ]
+    },
+    {
+      "startup": "ShareChat",
+      "domain": "sharechat.com",
+      "mxValid": true,
+      "records": 5,
+      "checkedAt": "2026-12-05T13:23:36.221Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "alt4.aspmx.l.google.com",
+        "alt3.aspmx.l.google.com"
+      ]
+    },
+    {
+      "startup": "Swiggy",
+      "domain": "swiggy.com",
+      "mxValid": true,
+      "records": 6,
+      "checkedAt": "2026-12-05T13:23:36.221Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "alt3.aspmx.l.google.com",
+        "alt4.aspmx.l.google.com",
+        "inbound-smtp.us-east-1.amazonaws.com"
+      ]
+    },
+    {
+      "startup": "Udaan",
+      "domain": "udaan.com",
+      "mxValid": true,
+      "records": 1,
+      "checkedAt": "2026-12-05T13:23:36.227Z",
+      "provider": "Microsoft 365",
+      "exchanges": [
+        "udaan-com.mail.protection.outlook.com"
+      ]
+    },
+    {
+      "startup": "Urban Company",
+      "domain": "urbancompany.com",
+      "mxValid": true,
+      "records": 5,
+      "checkedAt": "2026-12-05T13:23:36.236Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "aspmx2.googlemail.com",
+        "aspmx3.googlemail.com"
+      ]
+    },
+    {
+      "startup": "Whatfix",
+      "domain": "whatfix.com",
+      "mxValid": true,
+      "records": 5,
+      "checkedAt": "2026-12-05T13:23:36.249Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "alt3.aspmx.l.google.com",
+        "alt4.aspmx.l.google.com"
+      ]
+    },
+    {
+      "startup": "Wingify",
+      "domain": "wingify.com",
+      "mxValid": true,
+      "records": 5,
+      "checkedAt": "2026-12-05T13:23:36.254Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "aspmx3.googlemail.com",
+        "aspmx2.googlemail.com"
+      ]
+    },
+    {
+      "startup": "Zepto",
+      "domain": "zepto.com",
+      "mxValid": true,
+      "records": 1,
+      "checkedAt": "2026-12-05T13:23:36.265Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "smtp.google.com"
+      ]
+    },
+    {
+      "startup": "Zetwerk",
+      "domain": "zetwerk.com",
+      "mxValid": true,
+      "records": 5,
+      "checkedAt": "2026-12-05T13:23:36.349Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "aspmx2.googlemail.com",
+        "aspmx3.googlemail.com"
+      ]
+    },
+    {
+      "startup": "Zoho",
+      "domain": "zoho.com",
+      "mxValid": true,
+      "records": 3,
+      "checkedAt": "2026-12-05T13:23:36.349Z",
+      "provider": "Zoho Mail",
+      "exchanges": [
+        "smtpin.zoho.com",
+        "smtpin2.zoho.com",
+        "smtpin3.zoho.com"
+      ]
+    },
+    {
+      "startup": "Eternal (Zomato)",
+      "domain": "zomato.com",
+      "mxValid": true,
+      "records": 5,
+      "checkedAt": "2026-12-05T13:23:36.349Z",
+      "provider": "Google Workspace",
+      "exchanges": [
+        "aspmx.l.google.com",
+        "alt1.aspmx.l.google.com",
+        "alt2.aspmx.l.google.com",
+        "alt3.aspmx.l.google.com",
+        "alt4.aspmx.l.google.com"
+      ]
+    }
+  ],
+  "cost": {
+    "dnsLookups": 0,
+    "paidVerifierFor1000": "roughly $3-$15 at $0.003-$0.015 per verification (vendor-dependent)",
+    "note": "MX validity proves a domain can receive mail. It does not prove a person or inbox exists."
+  },
+  "note": "A missing MX record is not always fatal: some domains fall back to an A record. Warmstart labels it as unverified rather than guessing."
+}

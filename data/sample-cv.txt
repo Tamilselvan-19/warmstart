@@ -1,0 +1,19 @@
+AARAV MEHTA
+Product Manager · Bengaluru
+aarav.mehta@example.com · linkedin.com/in/aaravmehta · github.com/aaravm
+
+EXPERIENCE
+Flipkart — Product Manager (2021–2024)
+Led the discovery and checkout pods for a consumer marketplace; shipped an A/B-tested
+recommendation surface and a self-serve seller analytics tool used by 40,000 sellers.
+Bain & Company — Summer Associate (2020)
+Worked on a growth strategy project for a consumer fintech client.
+
+EDUCATION
+Indian Institute of Technology, Delhi — B.Tech Computer Science (2017–2021)
+
+SKILLS
+Product strategy, SQL, Figma, user research, analytics, A/B testing
+
+INTERESTS
+Fintech, consumer AI, developer tools, B2B commerce
