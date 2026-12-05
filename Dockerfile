@@ -9,7 +9,9 @@ ENV NODE_ENV=production \
     SEED_PATH=/app/data/startups.json
 
 COPY package.json package-lock.json ./
-RUN npm ci
+# Vite, tsx and other build/runtime tools live in devDependencies and the
+# server runs via tsx, so dev deps must be installed even in production mode.
+RUN npm ci --include=dev
 
 COPY . .
 RUN npm run build
