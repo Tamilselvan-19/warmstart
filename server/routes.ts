@@ -40,6 +40,7 @@ import {
   getFounder,
   getOutboxDir,
   getProfile,
+  getReferencePath,
   getSavedIds,
   getStatsCounts,
   getStartup,
@@ -61,7 +62,6 @@ import { parseCvBuffer, extractFacts } from './lib/extract';
 import { rankFounders, scoreMatch } from './lib/match';
 import { sanitizeHeader } from './lib/text';
 
-const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(process.cwd(), 'data');
 const SESSION_COOKIE = 'warmstart_profile';
 const TONES: Tone[] = ['warm', 'direct', 'curious'];
 const STATUSES: EmailStatus[] = ['draft', 'test_sent', 'replied', 'meeting', 'bounced', 'archived'];
@@ -384,7 +384,7 @@ export function createApiRouter(): Router {
   });
 
   router.get('/profile/cv/sample', (_req, res) => {
-    const samplePath = path.join(DATA_DIR, 'sample-cv.txt');
+    const samplePath = getReferencePath('sample-cv.txt');
     if (!fs.existsSync(samplePath)) throw new HttpError(404, 'Sample CV not found.');
     const parsed = extractFacts(fs.readFileSync(samplePath, 'utf8'), 'sample-cv.txt');
     res.json({ ...parsed, sample: true });
@@ -791,7 +791,7 @@ export function createApiRouter(): Router {
   });
 
   router.get('/report/emails', (_req, res) => {
-    const reportPath = path.join(DATA_DIR, 'email-report.json');
+    const reportPath = getReferencePath('email-report.json');
     if (!fs.existsSync(reportPath)) {
       res.json({ report: null, hint: 'Run npm run verify:emails to generate real MX results.' });
       return;

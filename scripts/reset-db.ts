@@ -9,14 +9,12 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { DEMO_PROFILE_ID, getDb, resetDemoWorkspace } from '../server/db';
-
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUTBOX = path.join(ROOT, 'data', 'outbox');
+import { DEMO_PROFILE_ID, getDb, getOutboxDir, resetDemoWorkspace } from '../server/db';
 
 const all = process.argv.includes('--all');
 resetDemoWorkspace();
+
+const OUTBOX = getOutboxDir();
 
 const db = getDb();
 if (all) {

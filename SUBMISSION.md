@@ -158,8 +158,8 @@ The second command should return nothing except `.env.example`.
 ### 4. Prepare the methodology Doc
 
 1. Open Google Docs and create a new document titled **Warmstart — Methodology**.
-2. Paste the contents of `METHODOLOGY.md`.
-3. Format the nine required headings as Heading 2:
+2. Import [`docs/METHODOLOGY.html`](docs/METHODOLOGY.html) via **File → Open → Upload**, or open the HTML in a browser and copy-paste it. This preserves the headings and tables. Pasting `METHODOLOGY.md` as plain text also works if Markdown detection is enabled.
+3. Check the nine required headings are formatted as Heading 2:
    - Approach
    - Data sourcing
    - Email-finding method

@@ -207,6 +207,7 @@ Open <http://localhost:4178>. The first request seeds the demo. No secrets, data
 ## Assignment deliverables
 
 - [METHODOLOGY.md](METHODOLOGY.md) — all nine required headings, costs per 1,000 founders, trade-offs and beyond-product ideas. Paste into a Google Doc and submit that link.
+- [docs/METHODOLOGY.html](docs/METHODOLOGY.html) — the same document with proper headings and tables, ready to import into Google Docs.
 - [docs/DATABASE_AND_EMAILS.md](docs/DATABASE_AND_EMAILS.md) — short database and founder-email note.
 - [SUBMISSION.md](SUBMISSION.md) — Tally field answers, demo walkthrough and pre-submission checklist.
 - [docs/screenshots](docs/screenshots) — final UI captures.

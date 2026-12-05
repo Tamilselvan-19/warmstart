@@ -1,0 +1,618 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Warmstart — Methodology</title>
+<style>
+  @page { margin: 22mm 20mm; }
+  body { max-width: 820px; margin: 40px auto; padding: 0 24px; color: #1d1b19; font-family: Georgia, 'Times New Roman', serif; font-size: 11.5pt; line-height: 1.62; }
+  h1 { font-size: 30pt; line-height: 1.05; margin: 0 0 6px; letter-spacing: -0.02em; }
+  h2 { font-size: 19pt; line-height: 1.2; margin: 30px 0 10px; padding-top: 8px; border-top: 1px solid #e6ded5; page-break-after: avoid; }
+  h3 { font-size: 13.5pt; margin: 20px 0 6px; page-break-after: avoid; }
+  p, li { margin: 0 0 8px; }
+  ul, ol { margin: 0 0 12px 22px; padding: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-family: Arial, Helvetica, sans-serif; font-size: 8.8pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #ddd4c9; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f6f0e7; font-weight: 700; }
+  code { font-family: Consolas, 'Courier New', monospace; font-size: 9pt; background: #f6f0e7; padding: 1px 4px; border-radius: 3px; }
+  pre { background: #f6f0e7; padding: 12px; overflow-x: auto; font-size: 8.8pt; line-height: 1.45; }
+  pre code { background: none; padding: 0; }
+  blockquote { margin: 14px 0; padding: 2px 0 2px 14px; border-left: 3px solid #c94b2b; color: #5c544c; }
+  a { color: #a73b20; text-decoration: none; }
+  hr { border: 0; border-top: 1px solid #e6ded5; margin: 26px 0; }
+  strong { color: #111; }
+  @media print { body { margin: 0; max-width: none; } a { color: inherit; } }
+</style>
+</head>
+<body>
+<h1>Warmstart â€” Methodology</h1>
+<p><strong>Cold emails, warm context.</strong></p>
+<p>Warmstart is a working cold-emailing tool for the candidate side of the hiring conversation. It takes a CV or a short profile, turns it into structured facts, ranks a curated database of Indian startup founders by explainable overlap, drafts a grounded email, and tracks what happened next.</p>
+<p>It was built for Proofr&#39;s founding full-stack internship assignment, in the spirit of Mapped. The important difference is scope: instead of pretending to have a people graph, Warmstart ships a small, sourced dataset and is explicit about every gap.</p>
+<p>The whole loop works end to end: <strong>profile â†’ facts â†’ ranked matches â†’ founder profile â†’ draft â†’ safe test send â†’ outreach tracking.</strong></p>
+<hr>
+<h2>Approach</h2>
+<p>The product starts from one observation: a cold email is only as good as the context behind it. Most tools optimise the writing. Warmstart optimises the reason to write.</p>
+<p>That led to five product principles:</p>
+<ol>
+<li><strong>Context before copy.</strong> The user should see why a founder is a fit before they see a draft. Every match exposes its inputs, and every paragraph in a draft points back to evidence.</li>
+<li><strong>Explainable over impressive.</strong> A transparent 100-point heuristic that a human can argue with is more useful here than a learned ranker nobody can inspect.</li>
+<li><strong>Safe by default.</strong> The assignment says not to email real founders. Warmstart makes that a structural constraint, not a warning banner: the test-send API has no recipient parameter and can only send to the email on the user&#39;s own profile.</li>
+<li><strong>Frugal by design.</strong> No API keys, no paid data provider, no external AI at runtime. The only network calls are optional DNS lookups and a small public-page scan.</li>
+<li><strong>Honest about the edges.</strong> The dataset is small and skewed. Coverage is shown in the UI. Email patterns are labelled as hypotheses. Missing facts are left blank rather than invented.</li>
+</ol>
+<h3>The flow</h3>
+<ol>
+<li><strong>Add a profile.</strong> Upload a PDF/DOCX/TXT CV, paste CV text, or load the sample CV. Rule-based extraction pulls out name, email, links, education, companies, skills, interests and locations. The user reviews and edits every fact.</li>
+<li><strong>Answer a few questions.</strong> What are you looking for? Which sectors, locations and stages? What is your superpower and dealbreaker? What tone do you want? These answers become matching signals and email inputs.</li>
+<li><strong>Rank founders.</strong> A weighted score compares canonical schools, past companies, craft, sectors, location and stage. Each result shows the score, the band and the specific signals that fired.</li>
+<li><strong>Open a founder profile.</strong> See the founder&#39;s public facts, the startup context, the match breakdown, source links and conservative email routes.</li>
+<li><strong>Draft and edit.</strong> The composer generates a deterministic, evidence-grounded email. Warm, direct and curious tones change structure, not facts. The user can edit freely, regenerate a variation, or pick a different subject.</li>
+<li><strong>Test send safely.</strong> With no SMTP configured, Warmstart writes a complete <code>.eml</code> file to <code>data/outbox</code> and logs <code>test_simulated</code>. With SMTP configured, the only possible recipient is the user&#39;s own profile email.</li>
+<li><strong>Track outreach.</strong> Log contacted, replied, meeting, bounced or closed, add notes, and export the pipeline as CSV. No inbox sync and no invented open rates.</li>
+</ol>
+<h3>Scope decisions</h3>
+<p>The assignment is a demonstration of the full loop, not a production CRM. I deliberately kept four things small:</p>
+<ul>
+<li><strong>Dataset:</strong> 32 startups and 58 founders, not a scraped market map.</li>
+<li><strong>Users:</strong> single-user workspace with a cookie session, no auth or team roles.</li>
+<li><strong>Channels:</strong> email only, with manual status logging. No LinkedIn automation, no dialer, no sequences.</li>
+<li><strong>Runtime intelligence:</strong> deterministic TypeScript, not an LLM. The app must work with no key, no GPU and no per-email cost.</li>
+</ul>
+<p>The demo profile is fictional: <strong>Aarav Mehta</strong>, an IIT Delhi graduate and ex-Flipkart product manager who wants a founding product role. A fictional candidate keeps the assignment honest: no real person&#39;s CV is shipped, and no founder is contacted.</p>
+<hr>
+<h2>Data sourcing</h2>
+<h3>What is in the database</h3>
+<p>The seed file is <code>data/startups.json</code>. It contains <strong>32 Indian startups</strong>, <strong>58 founders</strong> and <strong>64 unique public source links</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th align="right">Count</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Startups</td>
+<td align="right">32</td>
+<td>Across SaaS, consumer internet, fintech, B2B commerce, AI, health, climate, mobility and hospitality</td>
+</tr>
+<tr>
+<td>Founders</td>
+<td align="right">58</td>
+<td>Founders, co-founders and a small number of long-tenured operators described as founders in public sources</td>
+</tr>
+<tr>
+<td>Unique source links</td>
+<td align="right">64</td>
+<td>Company pages, press, interviews and Wikipedia; every startup has at least one</td>
+</tr>
+<tr>
+<td>Founders with an education fact</td>
+<td align="right">38 / 58 (66%)</td>
+<td>Missing rather than guessed</td>
+</tr>
+<tr>
+<td>Founders with a past-company fact</td>
+<td align="right">16 / 58 (28%)</td>
+<td>A deliberate coverage gap, explained below</td>
+</tr>
+<tr>
+<td>Founders with skills, interests and location</td>
+<td align="right">58 / 58</td>
+<td>Public professional facts</td>
+</tr>
+<tr>
+<td>Founder emails stored</td>
+<td align="right">0</td>
+<td>Policy, not an oversight</td>
+</tr>
+<tr>
+<td>Domains with valid MX</td>
+<td align="right">32 / 32</td>
+<td>Checked 5 Dec 2026, <code>data/email-report.json</code></td>
+</tr>
+</tbody></table>
+<h3>How the list was selected</h3>
+<p>The goal was not to build a representative sample of the Indian startup ecosystem. It was to build a useful, verifiable slice for a candidate exploring founding roles.</p>
+<p>Startups were chosen using four filters:</p>
+<ol>
+<li><strong>India-connected.</strong> Indian headquarters or a substantial Indian founding/operating presence.</li>
+<li><strong>Publicly documented.</strong> A working company site and enough press, interviews or profiles to support founder facts.</li>
+<li><strong>Relevant to the demo candidate.</strong> A mix of fintech, consumer, SaaS, AI, B2B and climate companies, with a bias toward product-led businesses.</li>
+<li><strong>Useful spread.</strong> Different stages and cities, while accepting that verifiability pushes the set toward growth-stage companies.</li>
+</ol>
+<p>The sector mix is <strong>9 SaaS, 9 consumer, 5 fintech, 3 B2B, 2 AI, and 1 each in mobility, hospitality, health and climate</strong>. The stage mix is <strong>20 growth, 5 public, 2 Series C, 2 Series A, 2 bootstrapped and 1 Series D</strong>. There are <strong>no seed-stage companies</strong>. That is a real limitation, not a hidden one: the companies with the most verifiable founder facts are usually the ones that have been around for a while.</p>
+<h3>The sourcing process</h3>
+<p>For each startup:</p>
+<ol>
+<li>Start with the company&#39;s own <strong>about / team / press</strong> pages.</li>
+<li>Capture company facts: sector, subsector, stage, location, founding year, headcount band, description, a &quot;why now&quot; hook, conversation hooks and careers URL.</li>
+<li>Capture founder facts: name, role, short bio, city, education, past companies, skills and interests.</li>
+<li>Cross-check uncertain founder facts against a second public source where possible. Founder role and company context come first; education and prior companies are checked more aggressively because they are easy to get wrong.</li>
+<li>Store the source URL(s) and a retrieval date on the startup record. Founder records inherit the startup&#39;s source set unless a founder-specific source exists.</li>
+<li>Remove facts that could not be supported. A blank field is better than a confident mistake.</li>
+</ol>
+<p>The two-source instinct is not a formal audit trail on every field. <strong>Founder facts roll up to the startup&#39;s source set</strong>, and not every founder has a dedicated source URL. For a production dataset, each field would need its own citation and retrieval timestamp. The assignment version keeps provenance visible without pretending it is stronger than it is.</p>
+<p>One correction worth naming: <strong>Peyush Bansal&#39;s education</strong> was initially assumed to be IIT Delhi and was corrected to <strong>McGill University</strong> after checking public sources. That is exactly the kind of error a fast dataset accumulates, and exactly why uncertain fields should be verified or removed.</p>
+<h3>What is deliberately excluded</h3>
+<ul>
+<li><strong>Personal founder emails.</strong> None are stored. The email finder generates hypotheses at runtime and caches only public-domain results.</li>
+<li><strong>Phone numbers, home addresses, family details, health data.</strong> Not relevant to a professional cold email and not collected.</li>
+<li><strong>Scraped LinkedIn data.</strong> No LinkedIn automation, bulk scraping or credential use.</li>
+<li><strong>Private company metrics.</strong> Revenue, burn and headcount are not presented as facts unless public; headcount is stored as a band.</li>
+</ul>
+<h3>Scaling to 1,000 founders</h3>
+<p>The honest path to 1,000 is portfolio-led, not scrape-led:</p>
+<ol>
+<li>Start from <strong>accelerator and VC portfolio pages</strong> (YC, Accel, Blume, Sequoia, Lightspeed, Elevation and similar).</li>
+<li>Cross-reference <strong>startup directories, funding announcements and founder interviews</strong>.</li>
+<li>Verify each founder against the <strong>company&#39;s own about/team page</strong> and one independent profile.</li>
+<li>Batch by portfolio so the same source page supports multiple records.</li>
+<li>Store citation, retrieval date and confidence per field.</li>
+<li>Run a freshness pass every quarter. Roles and companies change faster than static databases admit.</li>
+</ol>
+<p>At 1,000 founders, the expensive part is not the database. It is the human verification and the maintenance. See <strong>Costs</strong> below for the arithmetic.</p>
+<hr>
+<h2>Email-finding method</h2>
+<p>Warmstart finds <strong>routes</strong>, not &quot;verified&quot; addresses. The distinction matters.</p>
+<h3>Layer 1 â€” MX lookup</h3>
+<p>The server calls <code>dns.promises.resolveMx</code> for the company domain. A valid MX record proves the domain can accept mail. It does <strong>not</strong> prove that a person exists, that a mailbox is active, or that the address is correct.</p>
+<p>As of <strong>5 December 2026</strong>, all <strong>32 / 32</strong> company domains in the dataset had valid MX records. The full report is committed at <code>data/email-report.json</code>, generated by <code>npm run verify:emails</code>. The check is public DNS only: no SMTP connection, no message sent.</p>
+<h3>Layer 2 â€” public-page scan</h3>
+<p>When the user explicitly asks for routes, the server fetches a small number of public pages on the company domain â€” homepage, contact and about â€” with a 5.5-second timeout, a clear user agent, and a cap on pages and response size. It extracts only addresses on the company&#39;s own domain and filters obvious noise (image filenames, sentry/wixpress placeholders, no-reply addresses, example domains).</p>
+<p>This finds <strong>generic company inboxes</strong> such as <code>hello@</code> or <code>careers@</code>. It does not find the founder&#39;s personal address, and the UI says so. There is no crawling, no LinkedIn automation, no login, no CAPTCHA bypass and no bulk enumeration.</p>
+<h3>Layer 3 â€” name-pattern hypotheses</h3>
+<p>The finder generates common professional patterns:</p>
+<ul>
+<li><code>first.last@domain</code></li>
+<li><code>first@domain</code></li>
+<li><code>firstlast@domain</code></li>
+<li><code>f.last@domain</code></li>
+<li><code>first_last@domain</code></li>
+<li><code>first.l@domain</code></li>
+<li><code>last.first@domain</code></li>
+</ul>
+<p>Each candidate gets a syntax check, a confidence label and a &quot;candidate&quot; status. Single-name founders only get <code>first@domain</code>, to avoid nonsense like <code>first.first@domain</code>. Confidence is intentionally modest: even the top pattern is a hypothesis. Public generic inboxes are labelled separately, and a genuinely public founder email (if one were ever added) would rank above patterns.</p>
+<h3>What is not done</h3>
+<ul>
+<li><strong>No SMTP probing.</strong> The app never connects to a mail server to test whether a mailbox exists.</li>
+<li><strong>No catch-all detection.</strong> That requires SMTP conversations and is easy to abuse.</li>
+<li><strong>No mailbox enumeration.</strong> Only a short list of common patterns is generated.</li>
+<li><strong>No scraping of private profiles.</strong> No LinkedIn, no login-walled pages.</li>
+<li><strong>No bulk mode.</strong> The finder runs for one founder at a time, on request.</li>
+</ul>
+<h3>How to verify for a real campaign</h3>
+<p>For a real send, a pattern is not enough. The production path would be:</p>
+<ol>
+<li><strong>Find</strong> candidates with the pattern and public-page methods above.</li>
+<li><strong>Verify</strong> with a permission-aware email verification service or a manual check. Verification looks at domain/MX, syntax, disposable domains, role accounts and â€” where the vendor supports it â€” SMTP-level mailbox existence and catch-all status.</li>
+<li><strong>Confirm provenance.</strong> Record where the address came from and when.</li>
+<li><strong>Check the lawful basis.</strong> Cold outreach rules differ by jurisdiction. In India, the DPDP Act and sectoral rules matter; in the EU/UK, GDPR/PECR legitimate-interest assessments and opt-outs matter. A real product needs a compliance review, not just a bounce check.</li>
+<li><strong>Send from a warmed domain</strong>, with a real physical address, a clear identity, an easy opt-out and a suppression list.</li>
+</ol>
+<p>Warmstart stops at step 1 for founders, and offers a safe test send to the user&#39;s own inbox. That is the correct boundary for this assignment.</p>
+<h3>Cost per 1,000 founders</h3>
+<p>The per-1,000 arithmetic is in the <strong>Costs</strong> section. In short: pattern generation and MX checks are <strong>â‚¹0</strong> in tooling; paid verification is roughly <strong>$3â€“$15 per 1,000</strong> at typical per-check prices, plus any plan minimum; the dominant cost is <strong>40â€“80 researcher hours</strong> to source and QA the records. A realistic fully loaded planning number is <strong>â‚¹40,000â€“â‚¹50,000 per 1,000 founders</strong>, or roughly <strong>â‚¹40â€“â‚¹50 per founder</strong>, with cash costs of only <strong>â‚¹2â€“â‚¹12 per founder</strong> excluding labor.</p>
+<hr>
+<h2>Matching and personalisation</h2>
+<h3>Canonicalisation</h3>
+<p>Raw CV text and public founder bios do not use the same vocabulary. Before comparing, Warmstart normalises both sides:</p>
+<ul>
+<li><strong>Schools:</strong> &quot;IIT-D&quot;, &quot;IIT Delhi&quot; and &quot;Indian Institute of Technology Delhi&quot; all become <strong>IIT Delhi</strong>.</li>
+<li><strong>Companies:</strong> &quot;ex-Flipkart&quot;, &quot;Flipkart Internet&quot; and &quot;Flipkart&quot; become <strong>Flipkart</strong>.</li>
+<li><strong>Skills:</strong> &quot;PM&quot;, &quot;product strategy&quot; and &quot;roadmap&quot; map to the <strong>Product</strong> family.</li>
+<li><strong>Sectors:</strong> &quot;payments&quot;, &quot;lending&quot; and &quot;banking&quot; map to <strong>Fintech</strong>; &quot;consumer internet&quot;, &quot;marketplace&quot; and &quot;quick commerce&quot; map to <strong>Consumer</strong>.</li>
+<li><strong>Locations:</strong> &quot;Bangalore&quot; becomes <strong>Bengaluru</strong>; &quot;Gurgaon&quot; becomes <strong>Gurugram</strong>; Delhi NCR and Mumbai Metropolitan Region are treated as metros.</li>
+<li><strong>Stages:</strong> &quot;late stage&quot; becomes <strong>Growth</strong>; &quot;listed&quot; becomes <strong>Public</strong>.</li>
+</ul>
+<p>Canonicalisation is intentionally conservative. Unknown values pass through as-is rather than being forced into a family.</p>
+<h3>The score</h3>
+<p>Each dimension is normalised to 0â€“1, multiplied by its weight, and summed. The result is rounded to an integer out of 100.</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th align="right">Weight</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Shared education</td>
+<td align="right">25</td>
+<td>Full credit if at least one canonical school is shared</td>
+</tr>
+<tr>
+<td>Shared company</td>
+<td align="right">23</td>
+<td>Full credit if at least one canonical past employer is shared</td>
+</tr>
+<tr>
+<td>Sector fit</td>
+<td align="right">20</td>
+<td>Up to full credit when two sector families overlap; half credit for one</td>
+</tr>
+<tr>
+<td>Shared craft</td>
+<td align="right">17</td>
+<td>Half credit per overlapping skill family, capped at 100%</td>
+</tr>
+<tr>
+<td>Location</td>
+<td align="right">8</td>
+<td>Same city full; same metro 0.8; remote-friendly 0.7; otherwise 0.15</td>
+</tr>
+<tr>
+<td>Stage</td>
+<td align="right">7</td>
+<td>Exact stage full; adjacent stage 0.6; close growth/public 0.8; otherwise 0.25</td>
+</tr>
+</tbody></table>
+<p>Bands:</p>
+<ul>
+<li><strong>Strong:</strong> 78â€“100</li>
+<li><strong>Good:</strong> 62â€“77</li>
+<li><strong>Fair:</strong> 45â€“61</li>
+<li><strong>Low:</strong> 0â€“44</li>
+</ul>
+<p>The weights encode a point of view: shared education and shared companies are the strongest cold-email bridges; sector and craft are next; location and stage are tie-breakers, not reasons on their own. The score is a <strong>readable heuristic</strong>, not a learned ranker. It is designed to be argued with.</p>
+<h3>Why the demo ranks where it does</h3>
+<p>For the fictional Aarav Mehta profile, the ranking produces <strong>4 strong, 6 good, 5 fair and 43 low</strong> matches out of 58 founders. The top four are:</p>
+<table>
+<thead>
+<tr>
+<th>Founder</th>
+<th>Startup</th>
+<th align="right">Score</th>
+<th>Main signals</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sujeet Kumar</td>
+<td>Udaan</td>
+<td align="right">92</td>
+<td>IIT Delhi, ex-Flipkart, B2B commerce, Bengaluru</td>
+</tr>
+<tr>
+<td>Vaibhav Gupta</td>
+<td>Udaan</td>
+<td align="right">92</td>
+<td>IIT Delhi, ex-Flipkart, B2B commerce, Bengaluru</td>
+</tr>
+<tr>
+<td>Deepinder Goyal</td>
+<td>Eternal (Zomato)</td>
+<td align="right">86</td>
+<td>IIT Delhi, ex-Bain, consumer internet, Gurugram/Delhi NCR</td>
+</tr>
+<tr>
+<td>Abhiraj Singh Bhal</td>
+<td>Urban Company</td>
+<td align="right">79</td>
+<td>IIT Delhi, IIM Ahmedabad, ex-Bain, consumer services, Gurugram/Delhi NCR</td>
+</tr>
+</tbody></table>
+<p>The scores are high because the demo profile was deliberately built to overlap on multiple dimensions. A real user with a less &quot;archetypal&quot; background will see lower scores, especially if their school or past company is not in the canonical sets. That is a feature of an honest heuristic, but it is also a limitation: the current weights over-reward elite-credential overlap and under-reward function, seniority and domain depth that are not captured in the facts.</p>
+<h3>From score to reason</h3>
+<p>A number alone is not a reason to email someone. Every match returns:</p>
+<ul>
+<li>a <strong>breakdown</strong> for all six dimensions, with matched values and a human-readable explanation;</li>
+<li>up to four <strong>reasons</strong>, each with evidence pointers to profile facts and founder facts;</li>
+<li>a <strong>shared</strong> object with the actual schools, companies, skills, sectors, location and stage that overlapped.</li>
+</ul>
+<p>The founder profile turns this into a visible &quot;why you match&quot; section. If nothing overlaps, the product says so and suggests leading with genuine curiosity rather than faking familiarity. It does not manufacture a connection.</p>
+<h3>Drafting</h3>
+<p>The composer is deterministic. It does not call an LLM. The generation order is:</p>
+<ol>
+<li><strong>Bridge.</strong> Pick the strongest shared context: company first, then school, then craft, then sector. If there is no bridge, skip it rather than invent one.</li>
+<li><strong>Opening.</strong> Use one specific public hook from the startup â€” a product detail, a market move, a stated thesis â€” not a generic compliment.</li>
+<li><strong>Value.</strong> State what the user is looking for and connect it to the startup&#39;s work.</li>
+<li><strong>Ask.</strong> Request a 15-minute conversation. No &quot;pick your brain&quot;, no fake urgency.</li>
+<li><strong>Close.</strong> Sign with the user&#39;s name.</li>
+</ol>
+<p>Tone changes structure:</p>
+<ul>
+<li><strong>Warm</strong> leads with context and a specific observation.</li>
+<li><strong>Direct</strong> gets to the point faster and asks plainly.</li>
+<li><strong>Curious</strong> leads with a question about the startup&#39;s approach.</li>
+</ul>
+<p>Variant rotates the opening and the hook, so regeneration produces a genuinely different draft rather than a synonym swap. Subject options are generated from the strongest shared anchor, the founder&#39;s first name, the startup hook and the candidate&#39;s name.</p>
+<h3>Grounding and guardrails</h3>
+<p>Every generated line carries an <code>evidence</code> array pointing to a profile fact, a founder fact, a startup fact or a stated answer. The UI exposes this as &quot;why this line exists&quot;. The draft also gets a mechanical personalisation check:</p>
+<ul>
+<li>shared school present?</li>
+<li>shared company present?</li>
+<li>sector interest present?</li>
+<li>specific startup hook present?</li>
+<li>clear 15-minute ask present?</li>
+<li>under 150 words?</li>
+</ul>
+<p>Validation rejects empty subjects, subjects over 120 characters, bodies under 40 characters, bodies over 4,000 characters, unresolved <code>{{placeholders}}</code> and literal <code>undefined</code>/<code>null</code>/<code>NaN</code>. The user can edit the draft; edits are saved and marked as edited.</p>
+<p>This is not a ghostwriter. It is a narrow, reliable first draft that cannot invent a shared history, a funding round or a personal detail. The trade-off is linguistic variety. The benefit is zero hallucination and full reproducibility.</p>
+<hr>
+<h2>Tools and AI used</h2>
+<h3>Runtime</h3>
+<p><strong>No external AI is used at runtime.</strong> There is no OpenAI/Anthropic/Gemini key, no model download and no inference service. Matching, CV extraction, canonicalisation, drafting and email-pattern generation are deterministic TypeScript.</p>
+<p>The only runtime network calls are:</p>
+<ul>
+<li>optional DNS MX lookups when the user asks for email routes;</li>
+<li>a small public-page scan (homepage, contact and about) on the company domain, also on request;</li>
+<li>optional SMTP, only if the operator explicitly configures it, and only to the profile owner&#39;s email.</li>
+</ul>
+<h3>Build-time</h3>
+<p>An <strong>AI coding assistant (OpenCode)</strong> was used during implementation for scaffolding, refactoring, debugging and test generation. Web search was used to fact-check uncertain founder details. Every generated change was reviewed, typechecked and tested; the source of truth for founder facts is the public source links in the dataset, not the model.</p>
+<p>This disclosure matters. The assignment asks which AI tools were used. The honest answer is: AI helped build the product, and AI is deliberately not in the product&#39;s runtime.</p>
+<h3>Why no runtime LLM</h3>
+<ul>
+<li><strong>The assignment says no API keys.</strong> A deterministic app is the cleanest way to honour that.</li>
+<li><strong>Cost.</strong> Drafting 1,000 emails with a hosted model adds cost and a vendor dependency for a task that a template can do adequately.</li>
+<li><strong>Grounding.</strong> A template cannot hallucinate a shared employer. An LLM can, even with a good prompt.</li>
+<li><strong>Reproducibility.</strong> The same profile and founder produce the same draft, which makes testing and debugging possible.</li>
+</ul>
+<p>The natural next step is an <strong>optional local Ollama adapter</strong> for tone variation, with a hard rule that the model may only rewrite lines whose facts are already grounded and validated. That is discussed in <strong>Beyond the product</strong>, not shipped as a dependency.</p>
+<h3>Libraries and services</h3>
+<ul>
+<li><strong>Frontend:</strong> React 18, Vite 5, TypeScript, Tailwind CSS, React Router, Lucide icons, self-hosted Instrument Serif + Inter.</li>
+<li><strong>Backend:</strong> Express 4, Zod, Multer, <code>node:sqlite</code>, Nodemailer (optional), <code>unpdf</code>, <code>mammoth</code>.</li>
+<li><strong>Testing:</strong> Vitest, 24 unit tests across matching, CV extraction, composition and email patterns.</li>
+<li><strong>Data checks:</strong> a Node DNS script that writes <code>data/email-report.json</code>.</li>
+<li><strong>Build/deploy:</strong> npm, Docker, any small Node host.</li>
+</ul>
+<p>No paid APIs, no database server, no external font CDN, no analytics SDK.</p>
+<hr>
+<h2>Tech stack and architecture</h2>
+<h3>One process, one file</h3>
+<pre><code>Browser
+  React SPA (Vite + TypeScript + Tailwind)
+        â”‚  fetch /api, HttpOnly cookie session
+        â–¼
+Express + TypeScript
+  â”œâ”€â”€ routes.ts          validation, API, CSV, test-send guard, .eml writer
+  â”œâ”€â”€ db.ts              node:sqlite schema, seeding, demo, CRUD, coverage
+  â”œâ”€â”€ lib/match.ts       canonicalisation + weighted ranking
+  â”œâ”€â”€ lib/compose.ts     deterministic grounded drafts
+  â”œâ”€â”€ lib/extract.ts     CV parsing (PDF, DOCX, text)
+  â”œâ”€â”€ lib/emailFinder.ts MX + public pages + pattern hypotheses
+  â””â”€â”€ data/startups.json curated 32 startups / 58 founders
+        â”‚
+        â–¼
+data/warmstart.db  (SQLite, WAL mode)
+data/outbox/       (simulated .eml artifacts)
+</code></pre>
+<p>In production, the Express process serves the built Vite frontend and the API on one port. There is no separate web server, no Redis, no Postgres and no queue.</p>
+<h3>Frontend</h3>
+<ul>
+<li><strong>Landing:</strong> the product thesis, the safety rule and a one-click demo.</li>
+<li><strong>Onboarding:</strong> CV upload/paste, fact review, preferences.</li>
+<li><strong>Dashboard:</strong> match counts, pipeline summary, next actions, data coverage.</li>
+<li><strong>Discover:</strong> ranked founder list with filters, score bands and reason chips.</li>
+<li><strong>Founder profile:</strong> public facts, startup context, match breakdown, sources, email routes.</li>
+<li><strong>Composer:</strong> generated draft, subject options, tone/variant, evidence, checklist, autosave, test send.</li>
+<li><strong>Outreach:</strong> pipeline table, status changes, notes, CSV export.</li>
+<li><strong>Database:</strong> browse and filter the curated startups/founders.</li>
+<li><strong>Settings:</strong> profile editing, demo reset, data/mail status.</li>
+<li><strong>Method:</strong> the in-app short version of this document.</li>
+</ul>
+<p>The visual direction is warm paper and dark ink, with a vermilion accent, an editorial serif for display type and Inter for UI. It is deliberately closer to a research notebook than a growth dashboard.</p>
+<h3>Backend and data model</h3>
+<p>SQLite tables:</p>
+<ul>
+<li><code>profiles</code> â€” candidate profile, answers, structured facts.</li>
+<li><code>startups</code> â€” company facts, hooks, sources.</li>
+<li><code>founders</code> â€” public founder facts, sources.</li>
+<li><code>emails</code> â€” drafts, grounding, evidence, status, artifact path.</li>
+<li><code>events</code> â€” status changes, notes, simulated sends.</li>
+<li><code>saved_people</code> â€” shortlist.</li>
+<li><code>email_finder_cache</code> â€” per-domain route results.</li>
+<li><code>app_meta</code> â€” demo seeding flags.</li>
+</ul>
+<p><code>node:sqlite</code> avoids a native database dependency and keeps setup to <code>npm install</code>. WAL mode is enabled; foreign keys are on.</p>
+<h3>API and validation</h3>
+<p>All routes live under <code>/api</code>. Zod validates writes. Errors are returned as <code>{ &quot;error&quot;: &quot;...&quot; }</code> with an appropriate status. Key routes:</p>
+<ul>
+<li><code>POST /profiles</code>, <code>PATCH /profile</code>, <code>POST /profile/cv</code></li>
+<li><code>GET /founders</code>, <code>GET /founders/:id</code>, <code>POST /founders/:id/save</code></li>
+<li><code>POST /drafts/generate</code>, <code>GET/PATCH /emails/:id</code></li>
+<li><code>POST /emails/:id/test-send</code>, <code>GET /emails/:id/artifact</code></li>
+<li><code>PATCH /emails/:id/status</code>, <code>POST /emails/:id/note</code></li>
+<li><code>GET /outreach</code>, <code>GET /outreach/export.csv</code></li>
+<li><code>GET /report/emails</code>, <code>POST /demo/reset</code></li>
+</ul>
+<h3>Sessions</h3>
+<p>A random profile ID is stored in an HttpOnly cookie. There is no password or OAuth. This is appropriate for a single-user demo and deliberately not appropriate for multi-tenant production. A real deployment needs authentication, authorization, CSRF protection and per-user data isolation at the database level.</p>
+<h3>Test-send guard</h3>
+<p>The test-send route accepts <strong>no recipient parameter</strong>. It reads <code>profile.email</code> from the session profile. If SMTP is configured, it sends there. If not, it writes a complete MIME-encoded <code>.eml</code> file to <code>data/outbox</code> and logs <code>test_simulated</code>.</p>
+<p>The artifact is downloadable only through an endpoint that resolves the path and rejects anything outside the outbox. The UI repeats the rule in the composer, the modal and the Method page. The guardrail is structural: a caller cannot pass a founder&#39;s address even if they try.</p>
+<h3>Build and deployment</h3>
+<ul>
+<li><strong>Local:</strong> <code>npm install</code>, <code>npm run dev</code> (Vite on 5173, API on 4178).</li>
+<li><strong>Production:</strong> <code>npm run build</code>, <code>npm start</code> (Express serves <code>dist</code> and the API on 4178).</li>
+<li><strong>Docker:</strong> one container, one volume at <code>/data</code>.</li>
+<li><strong>Hosting:</strong> Render/Railway/Fly or any small VM with a persistent disk.</li>
+<li><strong>Environment:</strong> <code>DATA_DIR</code>, <code>SEED_PATH</code>, <code>PORT</code>, optional SMTP. No secrets are required.</li>
+</ul>
+<h3>Quality checks</h3>
+<ul>
+<li><code>npm run typecheck</code> â€” strict TypeScript.</li>
+<li><code>npm test</code> â€” 24 unit tests.</li>
+<li><code>npm run build</code> â€” production bundle.</li>
+<li><code>npm run verify:emails</code> â€” real MX report for all 32 domains.</li>
+<li><code>npm run db:reset</code> â€” restore the demo; <code>-- --all</code> also removes onboarding profiles and outbox artifacts.</li>
+</ul>
+<p>The app was smoke-tested through the API and the UI, including the hard test-send guard: an injected recipient was ignored and the test send still went to the profile owner (or produced a simulated artifact).</p>
+<hr>
+<h2>Costs</h2>
+<h3>What the assignment build cost</h3>
+<p><strong>â‚¹0 in cash.</strong> The stack is open source, the data is public, the database is a local file and no API keys are used. The real cost was research and engineering time.</p>
+<p>There is no paid enrichment, no hosted LLM, no email verifier and no CRM subscription in the shipped product.</p>
+<h3>Cost per 1,000 founders</h3>
+<p>The following is a planning model, not a vendor quote. Prices are as of <strong>December 2026</strong> and should be re-checked before a real budget. The INR/USD conversion assumes <strong>â‰ˆâ‚¹85/$</strong> for round numbers.</p>
+<table>
+<thead>
+<tr>
+<th>Line item</th>
+<th>Assumption</th>
+<th align="right">Cost per 1,000 founders</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sourcing and QA labor</td>
+<td>40â€“80 researcher hours at â‚¹500â€“â‚¹750/hour, including a 20% QA pass</td>
+<td align="right"><strong>â‚¹20,000â€“â‚¹60,000</strong></td>
+</tr>
+<tr>
+<td>Pattern generation + MX checks</td>
+<td>Local TypeScript and public DNS</td>
+<td align="right"><strong>â‚¹0</strong></td>
+</tr>
+<tr>
+<td>Email verification</td>
+<td>1,000 checks at ~$0.003â€“$0.015 each, plus possible plan minimum</td>
+<td align="right"><strong>â‚¹300â€“â‚¹1,300</strong> (budget â‚¹1,000â€“â‚¹4,000 with a minimum)</td>
+</tr>
+<tr>
+<td>Sending infrastructure</td>
+<td>Domain, one inbox, optional warm-up; first month</td>
+<td align="right"><strong>â‚¹1,000â€“â‚¹8,000</strong></td>
+</tr>
+<tr>
+<td>Hosting</td>
+<td>Small VM/container with a persistent disk</td>
+<td align="right"><strong>â‚¹0â€“â‚¹1,000/month</strong></td>
+</tr>
+<tr>
+<td>Runtime AI</td>
+<td>None; optional local Ollama is free</td>
+<td align="right"><strong>â‚¹0</strong></td>
+</tr>
+<tr>
+<td><strong>Cash total, excluding labor</strong></td>
+<td>Tools, verification, first-month sending and hosting</td>
+<td align="right"><strong>â‰ˆâ‚¹2,000â€“â‚¹12,000</strong></td>
+</tr>
+<tr>
+<td><strong>Fully loaded total</strong></td>
+<td>Labor + cash</td>
+<td align="right"><strong>â‰ˆâ‚¹22,000â€“â‚¹70,000</strong></td>
+</tr>
+<tr>
+<td><strong>Planning number</strong></td>
+<td>Midpoint, with buffer</td>
+<td align="right"><strong>â‰ˆâ‚¹40,000â€“â‚¹50,000 per 1,000 founders</strong></td>
+</tr>
+<tr>
+<td><strong>Per founder</strong></td>
+<td>Fully loaded / 1,000</td>
+<td align="right"><strong>â‰ˆâ‚¹22â€“â‚¹70; plan for â‚¹40â€“â‚¹50</strong></td>
+</tr>
+<tr>
+<td><strong>Ongoing</strong></td>
+<td>Hosting, inbox, optional warm-up, verification of new records</td>
+<td align="right"><strong>â‰ˆâ‚¹1,000â€“â‚¹9,000/month</strong></td>
+</tr>
+</tbody></table>
+<p>The important conclusion: <strong>the database is cheap; the verification is cheap; the human judgment is the cost.</strong> A team that tries to save the â‚¹20,000â€“â‚¹60,000 of research time usually pays for it later in bounced emails, wrong roles and reputational damage.</p>
+<h3>What would change the number</h3>
+<ul>
+<li><strong>Paid enrichment</strong> (firmographic or contact data) adds roughly <strong>$10â€“$100 per 1,000 records</strong>, depending on vendor and fields.</li>
+<li><strong>A paid verifier&#39;s minimum plan</strong> can dominate at low volume. At 1,000 checks, the per-check price matters less than the monthly minimum.</li>
+<li><strong>A warmed sending domain and inbox</strong> add a recurring cost. A personal inbox is fine for a test send; it is not a real cold-outreach setup.</li>
+<li><strong>A hosted LLM</strong> would add a small per-draft cost, but it is not used. At 1,000 drafts, even a cheap model is usually less than the labor cost; the bigger cost is evaluation and hallucination risk.</li>
+<li><strong>Ongoing refresh</strong> is the hidden line item. A one-off 1,000-record build is not a maintained database.</li>
+</ul>
+<hr>
+<h2>Limitations and trade-offs</h2>
+<h3>Data</h3>
+<ul>
+<li><strong>Small and skewed.</strong> 32 startups and 58 founders is a proof of the loop, not a market map. Growth-stage companies are over-represented; there are no seed-stage companies.</li>
+<li><strong>Incomplete.</strong> Only 66% of founders have an education fact and 28% have a past-company fact. The matcher gives those dimensions zero when the data is missing, which can understate a real fit.</li>
+<li><strong>Point-in-time.</strong> Roles, companies and ventures change. The dataset has no automatic freshness pipeline.</li>
+<li><strong>Source granularity.</strong> Founder facts roll up to the startup&#39;s source set; not every field has its own citation. A production dataset needs field-level provenance.</li>
+<li><strong>Public-only.</strong> Private companies and founders with little public footprint are invisible. That biases the dataset toward well-documented, often elite-credentialed people.</li>
+</ul>
+<h3>Matching</h3>
+<ul>
+<li><strong>Hand-set weights.</strong> The 25/23/20/17/8/7 scheme is a judgment call, not a fitted model. It over-rewards shared schools and companies and under-rewards function, seniority, domain depth and personal drive.</li>
+<li><strong>Binary school/company signals.</strong> One shared school gets the full 25 points, whether it was a one-week programme or a four-year degree. The data model does not capture the difference.</li>
+<li><strong>Broad families.</strong> &quot;Product&quot; and &quot;Fintech&quot; are useful buckets, but they flatten real distinctions. A payments infrastructure PM and a consumer lending PM both map to Fintech.</li>
+<li><strong>No learning loop.</strong> The score does not improve from replies. That is deliberate for explainability, but it leaves signal on the table.</li>
+<li><strong>Founder fit is not role fit.</strong> A founder may be a great match for the candidate&#39;s interests and still have no open role, no budget or no interest in hiring. The product does not check live job listings.</li>
+</ul>
+<h3>Drafting</h3>
+<ul>
+<li><strong>Template-shaped.</strong> Deterministic copy can feel formal and repetitive, especially across many founders. Tone and variant help; they do not make it a human writer.</li>
+<li><strong>Narrow evidence.</strong> The draft only uses facts in the profile and the dataset. It cannot reference a recent podcast, a product launch or a funding round unless that hook is in the data.</li>
+<li><strong>No reply handling.</strong> The tool drafts the first email, not the follow-up conversation. Replies are logged manually.</li>
+<li><strong>English-only.</strong> The UI and drafts are English. India is multilingual; a real product would need at least Hindi and regional-language support for some segments.</li>
+</ul>
+<h3>Email finding</h3>
+<ul>
+<li><strong>Unverified patterns.</strong> A generated address is a hypothesis. MX validity is domain-level, not mailbox-level.</li>
+<li><strong>Shallow public scan.</strong> Three pages, a short timeout and a small extraction window. It will miss inboxes behind forms, scripts or other paths.</li>
+<li><strong>No SMTP probing.</strong> This is an ethical choice, but it means the tool cannot confirm a mailbox exists.</li>
+<li><strong>Deliverability is untested.</strong> The app does not warm domains, rotate inboxes, monitor bounces or manage suppression lists. Those are production concerns, not demo features.</li>
+<li><strong>Legal complexity.</strong> Cold email is regulated differently across jurisdictions. The assignment version does not implement consent, opt-out or a lawful-basis workflow. A real deployment needs a compliance review.</li>
+</ul>
+<h3>Product and engineering</h3>
+<ul>
+<li><strong>Single-user.</strong> No auth, no team roles, no sharing. The cookie session is a demo convenience.</li>
+<li><strong>SQLite on one instance.</strong> Fine for a demo, not for a multi-tenant SaaS with concurrent writers and background jobs.</li>
+<li><strong>Manual tracking.</strong> No inbox sync, no open/click tracking (which is a feature, not a gap), no calendar integration.</li>
+<li><strong>No scheduling or sequences.</strong> One draft at a time, sent manually.</li>
+<li><strong>No OCR.</strong> Scanned PDFs will not extract well. The user must review facts.</li>
+<li><strong>Fictional demo.</strong> Aarav Mehta is not a real person, and the sample drafts are not real outreach.</li>
+</ul>
+<h3>The biggest trade-off</h3>
+<p>The biggest trade-off is <strong>breadth versus trust</strong>. A larger, scraped database would look more impressive and produce more matches. It would also be wrong more often, harder to verify and easier to misuse. Warmstart chooses a small, sourced slice with visible gaps. That is the right call for an assignment about judgment, but it is not the right call for every product.</p>
+<hr>
+<h2>Beyond the product</h2>
+<p>If I were shaping Warmstart as a founder, I would resist the urge to become a spray-and-pray sending machine. The defensible product is <strong>trustworthy context</strong>, not more volume.</p>
+<h3>1. A living data pipeline</h3>
+<p>Turn the curated seed into a maintained graph:</p>
+<ul>
+<li>ingest accelerator/VC portfolio pages and funding announcements;</li>
+<li>resolve entities across sources;</li>
+<li>attach field-level citations and retrieval dates;</li>
+<li>score freshness and flag stale records;</li>
+<li>run a two-source verification queue for new founders.</li>
+</ul>
+<p>The dataset is the moat. A static JSON file is not.</p>
+<h3>2. Reply-informed ranking</h3>
+<p>Keep the score explainable, but learn from outcomes. Which overlaps actually lead to replies and meetings? Adjust weights by segment, not with a black-box model. Show the user why a weight changed. The goal is a better prior, not a hidden ranker.</p>
+<h3>3. Warm-intro graph</h3>
+<p>The strongest cold email is not cold. Let users import a public LinkedIn connections export (with consent) or manually add mutual contacts, then surface &quot;you know someone who knows this founder&quot;. This is the highest-leverage feature I would build next, and it needs careful privacy design.</p>
+<h3>4. Job-aware matching</h3>
+<p>Founder fit is not enough. Ingest public job listings, founder hiring posts and careers pages, then match against actual open roles. A great founder with no relevant opening is a low-priority match. This turns the product from a research tool into a job-search workflow.</p>
+<h3>5. Local tone model</h3>
+<p>An optional Ollama adapter for rewriting grounded lines in the user&#39;s voice, with hard constraints:</p>
+<ul>
+<li>the model may only rewrite, not add facts;</li>
+<li>every output line must retain its evidence pointer;</li>
+<li>a validator rejects new named entities, numbers or claims;</li>
+<li>the deterministic draft remains the fallback.</li>
+</ul>
+<p>This gives linguistic variety without giving up grounding or requiring an API key.</p>
+<h3>6. Honest inbox loop</h3>
+<p>Optional, read-only IMAP sync for replies and bounces, with explicit consent. No open-tracking pixels. No fake &quot;seen&quot; data. The product should measure <strong>replies and meetings</strong>, not opens.</p>
+<h3>7. Team workspace</h3>
+<p>Shared shortlists, ownership, notes and role-aware auth for a small GTM or recruiting team. This is where a real business model could live: per-seat, not per-email.</p>
+<h3>8. Compliance layer</h3>
+<p>A first-class opt-out registry, suppression lists, retention limits, lawful-basis tracking and per-region rules. This is unglamorous and essential. A cold-email product without it is a liability.</p>
+<h3>9. Candidate-side research memo</h3>
+<p>Before the email, generate a one-page brief: what the company does, recent moves, the founder&#39;s public thesis, three intelligent questions and the honest gaps in the candidate&#39;s fit. This is useful even when no email is sent, and it raises the quality of the conversation.</p>
+<h3>10. Open, reviewable dataset</h3>
+<p>Publish the seed data with sources and a contribution guide. Let the community propose corrections with citations. Keep a human review gate. The goal is a public-good layer for the Indian startup ecosystem, not a proprietary scraped list.</p>
+<h3>What I would measure</h3>
+<ul>
+<li><strong>Reply rate</strong> and <strong>meeting rate</strong> by match band, not open rate.</li>
+<li><strong>Fact accuracy</strong> on a sampled audit, not record count.</li>
+<li><strong>Time to a good draft</strong> for the user.</li>
+<li><strong>Coverage</strong> by sector, stage and city, with gaps made visible.</li>
+<li><strong>Opt-out and complaint rate</strong>, treated as a first-class quality signal.</li>
+</ul>
+<p>The direction: fewer, better emails, with context the user can defend in the conversation that follows.</p>
+<hr>
+<p><em>Warmstart is a demonstration built for the Proofr assignment. It does not contact real founders. The demo candidate and sample outreach are fictional. Public founder facts are a point-in-time snapshot; verify before use.</em></p>
+
+</body>
+</html>

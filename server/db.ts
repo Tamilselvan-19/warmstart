@@ -21,9 +21,22 @@ import { DEMO_PROFILE_ID, DEMO_PROFILE_INPUT } from './lib/demo';
 import { canonicalStage } from './lib/canonical';
 
 const ROOT = process.cwd();
-const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(ROOT, 'data');
+const ROOT_DATA_DIR = path.join(ROOT, 'data');
+const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : ROOT_DATA_DIR;
 const DB_PATH = process.env.DB_PATH || path.join(DATA_DIR, 'warmstart.db');
-const SEED_PATH = process.env.SEED_PATH || path.join(DATA_DIR, 'startups.json');
+
+/**
+ * Reference files (seed, sample CV, MX report) may live in the image while the
+ * writable data directory is a mounted volume. Prefer an explicit path, then a
+ * copy inside DATA_DIR, then the repository's data directory.
+ */
+function referencePath(fileName: string): string {
+  const inDataDir = path.join(DATA_DIR, fileName);
+  if (fs.existsSync(inDataDir)) return inDataDir;
+  return path.join(ROOT_DATA_DIR, fileName);
+}
+
+const SEED_PATH = process.env.SEED_PATH || referencePath('startups.json');
 const OUTBOX_DIR = path.join(DATA_DIR, 'outbox');
 
 let database: DatabaseSync | null = null;
@@ -487,6 +500,10 @@ export function getDbPath(): string {
   return DB_PATH;
 }
 
+export function getReferencePath(fileName: string): string {
+  return referencePath(fileName);
+}
+
 export function getOutboxDir(): string {
   getDb();
   return OUTBOX_DIR;
@@ -796,7 +813,7 @@ export function getDataCoverage(): DataCoverage {
   }
   let domainsMxChecked = 0;
   try {
-    const reportPath = path.join(DATA_DIR, 'email-report.json');
+    const reportPath = referencePath('email-report.json');
     if (fs.existsSync(reportPath)) {
       const report = JSON.parse(fs.readFileSync(reportPath, 'utf8')) as { domainsChecked?: number };
       domainsMxChecked = Number(report.domainsChecked || 0);
