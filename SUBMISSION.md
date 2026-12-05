@@ -9,9 +9,9 @@ Everything needed to submit Warmstart to Proofr's founding full-stack internship
 
 | Tally field | What to paste |
 |---|---|
-| Link to your tool | `https://github.com/Tamilselvan-19/warmstart` (README has setup steps) |
+| Link to your tool | `https://warmstart-uiwi.onrender.com` (live demo; GitHub repo below) |
 | GitHub repository | `https://github.com/Tamilselvan-19/warmstart` |
-| Methodology Doc | A Google Doc containing [METHODOLOGY.md](METHODOLOGY.md), shared "Anyone with the link can view" |
+| Methodology Doc | [https://docs.google.com/document/d/1YSU1jt5D-ECUqQY2AOi9AB7q1lmxdne5/edit](https://docs.google.com/document/d/1YSU1jt5D-ECUqQY2AOi9AB7q1lmxdne5/edit) |
 | Database / email note | Link to [docs/DATABASE_AND_EMAILS.md](docs/DATABASE_AND_EMAILS.md) in the repo, or paste the short answer below |
 
 Replace every `<...>` placeholder before submitting.
@@ -24,21 +24,19 @@ Replace every `<...>` placeholder before submitting.
 
 Fill these from your own details. Do not guess.
 
-- **Full name:** `<your name>`
-- **Email (the same one you applied with):** `<your email>`
-- **Phone / WhatsApp number:** `<your phone>`
-- **College / university:** `<your college>`
-- **Year of study or graduation year:** `<year>`
-- **LinkedIn profile URL:** `<your LinkedIn>`
-- **GitHub profile URL:** `<your GitHub>`
+- **Full name:** Tamil Selvan G
+- **Email (the same one you applied with):** tamilunique19@gmail.com
+- **Phone / WhatsApp number:** +91 70103 63727
+- **College / university:** Saranathan College of Engineering, Tiruchirappalli
+- **Year of study or graduation year:** 2026 (B.E. Computer Science and Engineering, AI/ML Honours, CGPA 8.75/10; 2022–2026)
+- **LinkedIn profile URL:** https://linkedin.com/in/tamilselvan-g-53660a311
+- **GitHub profile URL:** https://github.com/tamilselvan-19
 
 ### Link to your tool
 
-If you have not deployed it:
+Deployed on Render (Docker, free plan):
 
-> GitHub repo: https://github.com/Tamilselvan-19/warmstart — setup is in the README (`npm install`, `npm run dev`). The app runs with no API keys and seeds its own demo database on first boot.
-
-If you deploy it, use the live URL and keep the GitHub link in the next field.
+> Live demo: https://warmstart-uiwi.onrender.com — GitHub repo: https://github.com/Tamilselvan-19/warmstart — setup is in the README (`npm install`, `npm run dev`). The app runs with no API keys and seeds its own demo database on first boot. Note: the free Render instance spins down when idle, so the first load may take ~50 seconds.
 
 ### GitHub repository link
 
@@ -46,7 +44,7 @@ If you deploy it, use the live URL and keep the GitHub link in the next field.
 
 ### Link to your methodology Doc
 
-> `<Google Doc URL>`
+> https://docs.google.com/document/d/1YSU1jt5D-ECUqQY2AOi9AB7q1lmxdne5/edit
 
 Make sure the Doc is set to **Anyone with the link → Viewer**. The nine required headings must be visible as headings, not lost in plain text.
 
@@ -72,19 +70,19 @@ Make sure the Doc is set to **Anyone with the link → Viewer**. The nine requir
 
 ### Portfolio: links to products, projects or applications you have built
 
-> `<your portfolio / GitHub / live projects>`
+> https://portfoliotamilselvan.vercel.app/ (plus GitHub: https://github.com/tamilselvan-19)
 
 ### Approximately how many hours did you spend?
 
-> `<your honest estimate>`
+> 7 hrs
 
 ### A bit about you
 
 These are personal; answer in your own voice. Nothing here should be invented.
 
-- **What is a show you like (anime, series, movie, anything)?** `<your answer>`
-- **Who is your favourite protagonist of any show, and why?** `<your answer>`
-- **Your top three shows:** `<your answer>`
+- **What is a show you like (anime, series, movie, anything)?** Mankatha. I enjoy movies with interesting plots, clever twists, and strong characters.
+- **Who is your favourite protagonist of any show, and why?** Vinayak Mahadev from Mankatha, played by Ajith Kumar. I like his character because he is intelligent, strategic, unpredictable, and always thinks several steps ahead. His confidence and attitude make the character memorable.
+- **Your top three shows:** Mankatha; Sita Ramam; Captain Prabhakaran.
 - **Anything else you want us to know?** `<your answer>`
 
 ### Confirmation

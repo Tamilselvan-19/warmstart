@@ -6,6 +6,8 @@ Warmstart is a working cold-emailing tool for founders. It turns a CV into struc
 
 Built for **Proofr's founding full-stack internship assignment**, in the spirit of Mapped but deliberately smaller, sourced and honest.
 
+**Live demo:** https://warmstart-uiwi.onrender.com (Render free plan — the first load after idle may take ~50 seconds while the instance wakes up)
+
 ![Warmstart dashboard](docs/screenshots/02-dashboard.png)
 
 | Ranked founders | Founder profile | Grounded draft |
