@@ -43,7 +43,7 @@ Click **Open the demo** on the landing page. No login, no API keys, no external 
 Requirements: **Node.js 24+** (tested on Node 26.13.1) and npm.
 
 ```bash
-git clone <your-repo-url> warmstart
+git clone https://github.com/Tamilselvan-19/warmstart.git
 cd warmstart
 npm install
 npm run dev

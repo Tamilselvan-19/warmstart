@@ -9,8 +9,8 @@ Everything needed to submit Warmstart to Proofr's founding full-stack internship
 
 | Tally field | What to paste |
 |---|---|
-| Link to your tool | Hosted URL if available; otherwise the GitHub repo URL and note that the README has setup steps |
-| GitHub repository | `https://github.com/<your-handle>/warmstart` |
+| Link to your tool | `https://github.com/Tamilselvan-19/warmstart` (README has setup steps) |
+| GitHub repository | `https://github.com/Tamilselvan-19/warmstart` |
 | Methodology Doc | A Google Doc containing [METHODOLOGY.md](METHODOLOGY.md), shared "Anyone with the link can view" |
 | Database / email note | Link to [docs/DATABASE_AND_EMAILS.md](docs/DATABASE_AND_EMAILS.md) in the repo, or paste the short answer below |
 
@@ -36,13 +36,13 @@ Fill these from your own details. Do not guess.
 
 If you have not deployed it:
 
-> GitHub repo: `<repo URL>` — setup is in the README (`npm install`, `npm run dev`). The app runs with no API keys and seeds its own demo database on first boot.
+> GitHub repo: https://github.com/Tamilselvan-19/warmstart — setup is in the README (`npm install`, `npm run dev`). The app runs with no API keys and seeds its own demo database on first boot.
 
 If you deploy it, use the live URL and keep the GitHub link in the next field.
 
 ### GitHub repository link
 
-> `<repo URL>`
+> https://github.com/Tamilselvan-19/warmstart
 
 ### Link to your methodology Doc
 
@@ -158,7 +158,7 @@ The second command should return nothing except `.env.example`.
 ### 4. Prepare the methodology Doc
 
 1. Open Google Docs and create a new document titled **Warmstart — Methodology**.
-2. Import [`docs/METHODOLOGY.html`](docs/METHODOLOGY.html) via **File → Open → Upload**, or open the HTML in a browser and copy-paste it. This preserves the headings and tables. Pasting `METHODOLOGY.md` as plain text also works if Markdown detection is enabled.
+2. Import [`docs/METHODOLOGY.html`](docs/METHODOLOGY.html) via **File → Open → Upload**, or import [`docs/Warmstart-Methodology.docx`](docs/Warmstart-Methodology.docx) via **File → Open → Upload**. The DOCX keeps the nine Heading-2 sections and four tables intact. Pasting `METHODOLOGY.md` as plain text also works if Markdown detection is enabled.
 3. Check the nine required headings are formatted as Heading 2:
    - Approach
    - Data sourcing
