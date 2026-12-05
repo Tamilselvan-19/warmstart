@@ -307,23 +307,56 @@ No paid APIs, no database server, no external font CDN, no analytics SDK.
 ### One process, one file
 
 ```
-Browser
-  React SPA (Vite + TypeScript + Tailwind)
-        │  fetch /api, HttpOnly cookie session
-        ▼
-Express + TypeScript
-  ├── routes.ts          validation, API, CSV, test-send guard, .eml writer
-  ├── db.ts              node:sqlite schema, seeding, demo, CRUD, coverage
-  ├── lib/match.ts       canonicalisation + weighted ranking
-  ├── lib/compose.ts     deterministic grounded drafts
-  ├── lib/extract.ts     CV parsing (PDF, DOCX, text)
-  ├── lib/emailFinder.ts MX + public pages + pattern hypotheses
-  └── data/startups.json curated 32 startups / 58 founders
-        │
-        ▼
-data/warmstart.db  (SQLite, WAL mode)
-data/outbox/       (simulated .eml artifacts)
-```
+                                    START
+                                      │
+                                      ▼
+                    ┌────────────────────────────────────┐
+                    │  User opens Warmstart              │
+                    │  React SPA — Vite build (dist/)    │
+                    └──────────────────┬─────────────────┘
+                                      ▼
+                    ┌────────────────────────────────────┐
+                    │  SPA sends API request             │
+                    │  fetch /api                        │
+                    │  HttpOnly cookie session           │
+                    └──────────────────┬─────────────────┘
+                                      ▼
+                    ┌────────────────────────────────────┐
+                    │  Express — routes.ts               │
+                    │  validate every write (Zod)        │
+                    └──────────────────┬─────────────────┘
+                                      ▼
+                    ┌────────────────────────────────────┐
+                    │  Work by task:                     │
+                    │  match.ts — ranking                │
+                    │  compose.ts — grounded drafts      │
+                    │  extract.ts — CV facts             │
+                    │  emailFinder — MX + patterns       │
+                    └──────────────────┬─────────────────┘
+                                      ▼
+                    ┌────────────────────────────────────┐
+                    │  db.ts — read / write              │
+                    │  data/warmstart.db (SQLite)        │
+                    │  seed: data/startups.json          │
+                    └──────────────────┬─────────────────┘
+                                      ▼
+                           ◇  SMTP configured?  ◇
+              │                                               │
+             No                                             Yes
+              │                                               │
+ ┌────────────────────────┐                      ┌────────────────────────┐
+ │ Write .eml artifact    │                      │ Send ONLY to           │
+ │ data/outbox/           │                      │ the profile email      │
+ └────────────────────────┘                      └────────────────────────┘
+              │                                               │
+              └───────────────────────┬───────────────────────┘
+                                      ▼
+                    ┌────────────────────────────────────┐
+                    │  JSON response returned            │
+                    │  SPA renders the result            │
+                    └──────────────────┬─────────────────┘
+                                      ▼
+                                     END```
 
 In production, the Express process serves the built Vite frontend and the API on one port. There is no separate web server, no Redis, no Postgres and no queue.
 
